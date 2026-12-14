@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星槎 Launch Live · AI产品人格测评与图谱</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入中文字体：思源宋体 (Noto Serif SC) 与 思源黑体 (Noto Sans SC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment-bg: #F7F1E5;
+            --parchment-deep: #EFE5D3;
+            --ink-charcoal: #1F2D3D;
+            --ink-muted: #556372;
+            --cinnabar: #8F2438;
+            --cinnabar-bright: #9E2A2B;
+            --antique-gold: #C89B3C;
+            --celadon: #2B5B6C;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--parchment-bg);
+            color: var(--ink-charcoal);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(200, 155, 60, 0.10) 0%, transparent 40%),
+                radial-gradient(circle at 88% 15%, rgba(43, 91, 108, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 95%, rgba(143, 36, 56, 0.06) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(31, 45, 61, 0.012) 0px, rgba(31, 45, 61, 0.012) 1px, transparent 1px, transparent 12px);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-serif-cn {
+            font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+        }
+
+        /* 古风双线宣纸卡片 */
+        .parchment-card {
+            background: linear-gradient(160deg, rgba(255, 252, 245, 0.94) 0%, rgba(244, 235, 219, 0.92) 100%);
+            border: 1px solid rgba(200, 155, 60, 0.45);
+            box-shadow:
+                0 12px 32px -8px rgba(31, 45, 61, 0.10),
+                inset 0 0 0 4px rgba(255, 252, 245, 0.8),
+                inset 0 0 0 5px rgba(200, 155, 60, 0.25);
+        }
+
+        /* 朱砂印章 */
+        .seal-stamp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 2px solid var(--cinnabar-bright);
+            color: var(--cinnabar-bright);
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900;
+            font-size: 13px;
+            line-height: 1.05;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            background: rgba(158, 42, 43, 0.05);
+            box-shadow: inset 0 0 0 1px rgba(158, 42, 43, 0.25);
+            transform: rotate(-4deg);
+            user-select: none;
+        }
+
+        /* 进场动画 */
+        .fade-in {
+            animation: fadeInUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 角色轻柔悬浮 */
+        .float-gentle {
+            animation: floatGentle 4s ease-in-out infinite;
+        }
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* 六点量表圆形按钮 */
+        .likert-btn {
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .likert-btn:hover {
+            transform: translateY(-2px) scale(1.06);
+        }
+        .likert-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 矩阵小卡片 */
+        .matrix-cell {
+            transition: all 0.22s ease;
+        }
+        .matrix-cell:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -6px rgba(143, 36, 56, 0.16);
+            border-color: var(--cinnabar);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#8F2438]/20 selection:text-[#8F2438]">
+
+    <!-- 顶部水墨星轨装饰线 -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-[#1F2D3D] via-[#8F2438] to-[#C89B3C]"></div>
+
+    <!-- 全局顶部导航栏 -->
+    <header class="sticky top-0 z-40 bg-[#F7F1E5]/90 backdrop-blur-md border-b border-[#C89B3C]/30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- 品牌标识（点击返回首页） -->
+            <button onclick="showView('home')" class="flex items-center gap-3 text-left group cursor-pointer">
+                <div class="seal-stamp shrink-0 group-hover:scale-105 transition-transform">星槎</div>
+                <div>
+                    <div class="font-serif-cn font-bold text-base sm:text-lg text-[#1F2D3D] tracking-wide leading-tight">
+                        星槎 Launch Live <span class="hidden sm:inline text-[#8F2438] font-normal text-sm">· R&D China AI Product Persona</span>
+                    </div>
+                    <div class="text-[11px] sm:text-xs text-[#556372] tracking-wider">
+                        四智汇流，星槎启航 · 让创新更快抵达患者
+                    </div>
+                </div>
+            </button>
+
+            <!-- 右侧三大功能按钮 -->
+            <div class="flex items-center gap-2">
+                <input type="file" id="poster-upload" accept="image/*" class="hidden" onchange="handlePosterUpload(event)">
+                <button onclick="document.getElementById('poster-upload').click()" id="btn-import-poster"
+                    class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#EFE5D3] hover:bg-[#E5D6BC] text-[#1F2D3D] border border-[#C89B3C]/40 transition-colors flex items-center gap-1 cursor-pointer"
+                    title="导入本地《星槎_AI产品人格图谱_古风版.jpg》自动切出16只小羊立绘">
+                    <span>🖼️</span>
+                    <span class="hidden xs:inline sm:inline">导入图谱切图</span>
+                </button>
+
+                <button onclick="showView('matrix')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#EFE5D3] hover:bg-[#E5D6BC] text-[#1F2D3D] border border-[#C89B3C]/40 transition-colors flex items-center gap-1 cursor-pointer">
+                    <span>📜</span>
+                    <span>16型图谱</span>
+                </button>
+
+                <button onclick="openQRModal()"
+                    class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#8F2438] hover:bg-[#751C2D] text-[#F7F1E5] shadow-sm transition-colors flex items-center gap-1 cursor-pointer">
+                    <span>📱</span>
+                    <span>投屏扫码</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- ==================== 1. 首页 (Home Screen) ==================== -->
+        <section id="view-home" class="fade-in space-y-6">
+            <!-- Hero 横幅 -->
+            <div class="parchment-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+                <!-- 角落祥云水墨装饰 SVG -->
+                <svg class="absolute -top-6 -left-6 w-36 h-36 text-[#2B5B6C]/10 pointer-events-none" viewBox="0 0 120 120" fill="currentColor">
+                    <path d="M20,60 Q35,30 65,45 Q85,20 105,45 Q115,65 95,80 Q70,95 45,80 Q15,85 20,60 Z"/>
+                </svg>
+                <svg class="absolute -bottom-8 -right-6 w-44 h-44 text-[#C89B3C]/12 pointer-events-none" viewBox="0 0 120 120" fill="currentColor">
+                    <circle cx="70" cy="70" r="42"/>
+                </svg>
+
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8F2438]/10 border border-[#8F2438]/25 text-[#8F2438] text-xs font-bold tracking-widest mb-4">
+                        <span>✦</span>
+                        <span>R&D CHINA AI PRODUCT PERSONA</span>
+                        <span>✦</span>
+                    </div>
+
+                    <h1 class="font-serif-cn text-3xl sm:text-5xl font-black text-[#1F2D3D] tracking-wider mb-3">
+                        星槎 · AI 产品人格图谱
+                    </h1>
+
+                    <p class="font-serif-cn text-sm sm:text-base text-[#556372] max-w-xl mx-auto mb-6 leading-relaxed">
+                        「没有最好的产品人格，只有最适合不同问题与场景的产品人格」
+                    </p>
+
+                    <!-- 四条轴极简速览 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-2xl mx-auto text-left">
+                        <div class="bg-[#F7F1E5]/90 border border-[#C89B3C]/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+                            <span class="font-bold text-[#8F2438] shrink-0 mr-2">P / A 协作关系</span>
+                            <span class="text-[#1F2D3D]">和你一起做 <span class="text-[#C89B3C] font-bold mx-1">↔</span> 代替你去做</span>
+                        </div>
+                        <div class="bg-[#F7F1E5]/90 border border-[#C89B3C]/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+                            <span class="font-bold text-[#8F2438] shrink-0 mr-2">I / E 核心贡献</span>
+                            <span class="text-[#1F2D3D]">帮你看清 <span class="text-[#C89B3C] font-bold mx-1">↔</span> 帮你做完</span>
+                        </div>
+                        <div class="bg-[#F7F1E5]/90 border border-[#C89B3C]/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+                            <span class="font-bold text-[#2B5B6C] shrink-0 mr-2">S / C 能力范围</span>
+                            <span class="text-[#1F2D3D]">一件事做深 <span class="text-[#C89B3C] font-bold mx-1">↔</span> 多件事串起</span>
+                        </div>
+                        <div class="bg-[#F7F1E5]/90 border border-[#C89B3C]/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+                            <span class="font-bold text-[#2B5B6C] shrink-0 mr-2">T / R 适配方式</span>
+                            <span class="text-[#1F2D3D]">量身定制 <span class="text-[#C89B3C] font-bold mx-1">↔</span> 标准复用</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 双模式入口卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- 入口 1: My AI Match -->
+                <div onclick="startQuiz('match')" class="parchment-card rounded-3xl p-6 sm:p-7 cursor-pointer group hover:border-[#8F2438] transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#8F2438] text-[#F7F1E5]">观众个人互动</span>
+                            <span class="text-xs font-medium text-[#556372]">12 题 · 约 2 分钟</span>
+                        </div>
+                        <h2 class="font-serif-cn text-xl sm:text-2xl font-bold text-[#1F2D3D] mb-2 group-hover:text-[#8F2438] transition-colors">
+                            My AI Match · 寻找你的星槎 AI 搭档
+                        </h2>
+                        <p class="text-sm text-[#556372] leading-relaxed mb-5">
+                            根据你真实的工作偏好，测出你理想中的 AI 产品人格代码，并即时解锁与你「同频共振」及「四维互补」的星槎搭档。
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-[#C89B3C]/25">
+                        <span class="text-xs text-[#556372]">六点量表 · 无中间项</span>
+                        <span class="text-sm font-bold text-[#8F2438] group-hover:translate-x-1 transition-transform">开始寻找搭档 &rarr;</span>
+                    </div>
+                </div>
+
+                <!-- 入口 2: 现场产品人格测评 -->
+                <div onclick="startQuiz('product')" class="parchment-card rounded-3xl p-6 sm:p-7 cursor-pointer group hover:border-[#2B5B6C] transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#2B5B6C] text-[#F7F1E5]">现场发布测评</span>
+                            <span class="text-xs font-medium text-[#556372]">4 题 · 约 30 秒</span>
+                        </div>
+                        <h2 class="font-serif-cn text-xl sm:text-2xl font-bold text-[#1F2D3D] mb-2 group-hover:text-[#2B5B6C] transition-colors">
+                            现场产品人格测评
+                        </h2>
+                        <p class="text-sm text-[#556372] leading-relaxed mb-5">
+                            为正在登台发布的研发 AI 产品定位人格画像。不评价高低，只判断它在四条轴上「更像哪一种」。
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-[#C89B3C]/25">
+                        <span class="text-xs text-[#556372]">支持填写产品名称</span>
+                        <span class="text-sm font-bold text-[#2B5B6C] group-hover:translate-x-1 transition-transform">进入产品测评 &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 海报切图状态提示条 -->
+            <div id="poster-status-bar" class="hidden rounded-2xl bg-[#2B5B6C]/10 border border-[#2B5B6C]/30 px-4 py-2.5 text-xs text-[#2B5B6C] flex items-center justify-between gap-2">
+                <span>✨ 已成功加载《星槎_AI产品人格图谱_古风版》海报切图，16只小羊立绘已启用！</span>
+                <button onclick="toggleArtMode()" id="btn-toggle-art" class="underline font-bold cursor-pointer shrink-0">切换为矢量小羊</button>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 问卷测评页 (Quiz Screen) ==================== -->
+        <section id="view-quiz" class="hidden fade-in">
+            <div class="parchment-card rounded-3xl p-5 sm:p-9">
+                <!-- 模式标题与进度 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-mode-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#8F2438] text-[#F7F1E5]">My AI Match</span>
+                        <span id="quiz-axis-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE5D3] text-[#1F2D3D] border border-[#C89B3C]/40">P / A 协作关系</span>
+                    </div>
+                    <span id="quiz-progress-text" class="text-sm font-serif-cn font-bold text-[#8F2438]">1 / 12</span>
+                </div>
+
+                <!-- 进度条 -->
+                <div class="w-full h-2 bg-[#EFE5D3] rounded-full overflow-hidden mb-6 border border-[#C89B3C]/25">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#8F2438] to-[#C89B3C] rounded-full transition-all duration-300" style="width: 8%"></div>
+                </div>
+
+                <!-- 产品名称输入框（仅现场产品测评模式显示） -->
+                <div id="product-name-box" class="hidden mb-6 bg-[#F7F1E5] border border-[#C89B3C]/40 rounded-2xl p-3.5">
+                    <label for="product-name-input" class="block text-xs font-bold text-[#2B5B6C] mb-1.5">正在发布的产品名称（选填）</label>
+                    <input type="text" id="product-name-input" placeholder="例如：星槎智能文献洞察助手"
+                        class="w-full bg-white/80 border border-[#C89B3C]/40 rounded-xl px-3.5 py-2 text-sm text-[#1F2D3D] focus:outline-none focus:border-[#8F2438]">
+                </div>
+
+                <!-- 题目卡片 -->
+                <div id="question-box" class="fade-in">
+                    <h2 id="question-text" class="font-serif-cn text-xl sm:text-2xl font-bold text-[#1F2D3D] leading-snug mb-6">
+                        题目加载中...
+                    </h2>
+
+                    <!-- 左右极描述 -->
+                    <div class="grid grid-cols-2 gap-3 mb-5">
+                        <div class="bg-[#8F2438]/8 border border-[#8F2438]/20 rounded-2xl p-3.5">
+                            <div class="text-[11px] font-bold text-[#8F2438] mb-1">1 · 偏向左侧</div>
+                            <div id="pole-left-text" class="text-xs sm:text-sm text-[#1F2D3D] font-medium leading-relaxed">左侧描述</div>
+                        </div>
+                        <div class="bg-[#2B5B6C]/8 border border-[#2B5B6C]/20 rounded-2xl p-3.5 text-right">
+                            <div class="text-[11px] font-bold text-[#2B5B6C] mb-1">偏向右侧 · 6</div>
+                            <div id="pole-right-text" class="text-xs sm:text-sm text-[#1F2D3D] font-medium leading-relaxed">右侧描述</div>
+                        </div>
+                    </div>
+
+                    <!-- 六点量表交互条 (1 ~ 6, 无中间项) -->
+                    <div class="bg-[#F7F1E5]/90 border border-[#C89B3C]/35 rounded-2xl p-4 sm:p-5 mb-3">
+                        <div class="flex items-center justify-between gap-1.5 sm:gap-3" id="likert-scale">
+                            <!-- JS 动态渲染 1~6 按钮 -->
+                        </div>
+                        <div class="flex justify-between text-[11px] text-[#556372] mt-2.5 px-1">
+                            <span>非常偏向左侧</span>
+                            <span>← 越靠近哪一侧越偏向哪一侧 →</span>
+                            <span>非常偏向右侧</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部导航与免责说明 -->
+                <div class="mt-6 pt-5 border-t border-[#C89B3C]/25 flex items-center justify-between gap-3">
+                    <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2 rounded-xl text-sm font-semibold text-[#556372] hover:text-[#1F2D3D] hover:bg-[#EFE5D3] transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
+                        &larr; 上一题
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#8F2438] hover:bg-[#751C2D] text-[#F7F1E5] transition-colors disabled:opacity-35 disabled:pointer-events-none cursor-pointer">
+                            下一题 &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <p id="quiz-disclaimer" class="mt-4 text-center text-[11px] text-[#556372]/80">
+                    本测试只用于现场互动，不是心理学测评，也不用于员工评价。
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 结果卡片页 (Result Screen) ==================== -->
+        <section id="view-result" class="hidden fade-in space-y-6">
+            <div class="parchment-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+                <!-- 顶部结果来源标注 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-[#C89B3C]/30">
+                    <span id="result-context-label" class="text-xs font-bold tracking-wider text-[#8F2438] bg-[#8F2438]/10 px-3 py-1 rounded-full">
+                        My AI Match · 你的星槎 AI 搭档
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <span id="result-group-tag" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#EFE5D3] text-[#1F2D3D]">共创 + 洞察</span>
+                        <span id="result-trait-tag" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#2B5B6C]/12 text-[#2B5B6C]">专精 + 适配</span>
+                    </div>
+                </div>
+
+                <!-- 角色主视觉 + 核心头衔 -->
+                <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 mb-7">
+                    <!-- 角色立绘框 -->
+                    <div class="relative shrink-0">
+                        <div id="result-portrait" class="w-40 h-40 sm:w-44 sm:h-44 rounded-3xl bg-[#F7F1E5] border-2 border-[#C89B3C]/60 shadow-lg overflow-hidden flex items-center justify-center float-gentle">
+                            <!-- 动态注入海报切图或古风小羊 SVG -->
+                        </div>
+                        <div class="seal-stamp absolute -bottom-2 -right-2 bg-[#F7F1E5]">星槎</div>
+                    </div>
+
+                    <!-- 书法大标题与核心语录 -->
+                    <div class="text-center sm:text-left flex-1">
+                        <div class="text-xs font-bold tracking-[0.2em] text-[#C89B3C] uppercase mb-1">AI PRODUCT PERSONA</div>
+                        <h2 id="result-title" class="font-serif-cn text-3xl sm:text-4xl font-black text-[#1F2D3D] tracking-wide mb-2">
+                            PICT · 参谋长
+                        </h2>
+                        <p id="result-tagline" class="font-serif-cn text-base sm:text-lg text-[#8F2438] font-bold mb-3">
+                            「整合多方信息，提供全局洞察」
+                        </p>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFE5D3]/80 border border-[#C89B3C]/35 text-xs text-[#1F2D3D]">
+                            <span>✦ 专属意象：</span>
+                            <span id="result-prop" class="font-bold">战略沙盘与卷轴</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 四轴 1-6 平衡图谱（测评模式显示具体分值，图谱预览模式显示典型倾向） -->
+                <div class="bg-[#F7F1E5]/90 border border-[#C89B3C]/35 rounded-2xl p-4 sm:p-5 mb-7">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-serif-cn text-sm font-bold text-[#1F2D3D]">四维能量分布（1 ← 3.5 → 6）</h3>
+                        <span id="result-score-note" class="text-[11px] text-[#556372]">≤ 3.5 取左侧，> 3.5 取右侧</span>
+                    </div>
+                    <div id="result-axes-bars" class="space-y-3.5">
+                        <!-- JS 动态生成 4 条平衡条 -->
+                    </div>
+                </div>
+
+                <!-- 同频搭档 & 互补搭档 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+                    <!-- 同频搭档 -->
+                    <div onclick="previewPersona(currentResultCode)" class="bg-[#8F2438]/6 hover:bg-[#8F2438]/10 border border-[#8F2438]/25 rounded-2xl p-4 flex items-center gap-3.5 cursor-pointer transition-colors">
+                        <div id="same-avatar" class="w-14 h-14 rounded-2xl bg-[#F7F1E5] border border-[#C89B3C]/50 overflow-hidden shrink-0 flex items-center justify-center"></div>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#8F2438] mb-0.5">✦ 同频搭档（核心共振）</div>
+                            <div id="same-name" class="font-serif-cn font-bold text-sm text-[#1F2D3D] truncate">PICT · 参谋长</div>
+                            <div id="same-desc" class="text-xs text-[#556372] truncate">与你节奏与偏好完全同频</div>
+                        </div>
+                    </div>
+
+                    <!-- 互补搭档 -->
+                    <div id="opposite-card" class="bg-[#2B5B6C]/6 hover:bg-[#2B5B6C]/10 border border-[#2B5B6C]/25 rounded-2xl p-4 flex items-center gap-3.5 cursor-pointer transition-colors">
+                        <div id="opp-avatar" class="w-14 h-14 rounded-2xl bg-[#F7F1E5] border border-[#C89B3C]/50 overflow-hidden shrink-0 flex items-center justify-center"></div>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#2B5B6C] mb-0.5">✦ 互补搭档（四维互补）</div>
+                            <div id="opp-name" class="font-serif-cn font-bold text-sm text-[#1F2D3D] truncate">AESR · 自动工坊</div>
+                            <div id="opp-desc" class="text-xs text-[#556372] truncate">点击查看互补人格详情</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 操作按钮组 -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="copyResultCard()" class="flex-1 py-3 px-4 rounded-xl bg-[#8F2438] hover:bg-[#751C2D] text-[#F7F1E5] font-bold text-sm shadow-md transition-colors cursor-pointer">
+                        📋 复制结果名片
+                    </button>
+                    <button onclick="showView('matrix')" class="flex-1 py-3 px-4 rounded-xl bg-[#EFE5D3] hover:bg-[#E5D6BC] text-[#1F2D3D] border border-[#C89B3C]/50 font-bold text-sm transition-colors cursor-pointer">
+                        📜 查看完整16型图谱
+                    </button>
+                    <button onclick="showView('home')" class="sm:w-auto py-3 px-5 rounded-xl bg-white/80 hover:bg-white text-[#556372] border border-[#C89B3C]/40 font-bold text-sm transition-colors cursor-pointer">
+                        🔄 重新测评
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 16型完整图谱矩阵 (Matrix Screen) ==================== -->
+        <section id="view-matrix" class="hidden fade-in space-y-5">
+            <div class="parchment-card rounded-3xl p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h2 class="font-serif-cn text-2xl font-black text-[#1F2D3D]">星槎 · 16型 AI 产品人格图谱</h2>
+                        <p class="text-xs text-[#556372] mt-1">点击任意小羊卡片，即可查看完整人格画像与互补搭档</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="showView('home')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#8F2438] text-[#F7F1E5] cursor-pointer">
+                            返回测评首页
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 列标题（桌面端显示） -->
+                <div class="hidden md:grid grid-cols-4 gap-3 mb-2 text-center">
+                    <div class="text-xs font-bold text-[#2B5B6C] bg-[#EFE5D3]/70 py-1.5 rounded-lg">专精 + 适配 (S×T)</div>
+                    <div class="text-xs font-bold text-[#2B5B6C] bg-[#EFE5D3]/70 py-1.5 rounded-lg">专精 + 复用 (S×R)</div>
+                    <div class="text-xs font-bold text-[#2B5B6C] bg-[#EFE5D3]/70 py-1.5 rounded-lg">连接 + 适配 (C×T)</div>
+                    <div class="text-xs font-bold text-[#2B5B6C] bg-[#EFE5D3]/70 py-1.5 rounded-lg">连接 + 复用 (C×R)</div>
+                </div>
+
+                <!-- 4x4 矩阵容器 -->
+                <div id="matrix-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <!-- JS 动态渲染 16 张卡片 -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部标语 -->
+    <footer class="max-w-4xl mx-auto px-4 pb-8 pt-2 text-center text-xs text-[#556372]/80">
+        <p class="font-serif-cn tracking-widest">四智汇流，星槎启航 · A HEALTHIER TOMORROW ACROSS NEW HORIZONS</p>
+    </footer>
+
+    <!-- ==================== 投屏扫码弹窗 (QR Modal) ==================== -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-[#1F2D3D]/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeQRModal()">
+        <div class="parchment-card rounded-3xl max-w-sm w-full p-6 text-center fade-in">
+            <div class="flex items-center justify-center gap-2 mb-1">
+                <span class="seal-stamp" style="width:26px;height:26px;font-size:10px;">星槎</span>
+                <h3 class="font-serif-cn text-xl font-black text-[#1F2D3D]">会议室大屏扫码互动</h3>
+            </div>
+            <p class="text-xs text-[#556372] mb-4">手机扫描下方二维码，立即开启星槎 AI 产品人格测评</p>
+
+            <div class="w-56 h-56 mx-auto bg-white p-3 rounded-2xl border-2 border-[#C89B3C]/50 shadow-inner flex items-center justify-center mb-4">
+                <img id="qr-image" src="" alt="扫码参与测评" class="w-full h-full object-contain">
+            </div>
+
+            <!-- 本地 file:// 打开时显示自定义网址输入 -->
+            <div id="qr-local-input-wrap" class="hidden text-left mb-4 bg-[#F7F1E5] p-3 rounded-xl border border-[#C89B3C]/40">
+                <label class="block text-[11px] font-bold text-[#8F2438] mb-1">当前为本地打开，输入部署后的网址可实时更新二维码：</label>
+                <input type="text" id="qr-custom-url" placeholder="https://..." oninput="updateQRImage(this.value)"
+                    class="w-full bg-white border border-[#C89B3C]/50 rounded-lg px-2.5 py-1.5 text-xs text-[#1F2D3D] focus:outline-none focus:border-[#8F2438]">
+            </div>
+
+            <button onclick="closeQRModal()" class="w-full py-2.5 rounded-xl bg-[#8F2438] hover:bg-[#751C2D] text-[#F7F1E5] font-bold text-sm cursor-pointer">
+                关闭窗口
+            </button>
+        </div>
+    </div>
+
+    <!-- 轻量提示 Toast（绝不使用 alert） -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#1F2D3D] text-[#F7F1E5] text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 border border-[#C89B3C]/50">
+        提示信息
+    </div>
+
+    <script>
+        /* =====================================================================
+         * 1. 完整 16 型星槎 AI 产品人格数据（严格对齐古风图谱海报）
+         * ===================================================================== */
+        const PERSONAS = {
+            PIST: { row: 0, col: 0, name: "深潜者", tagline: "潜入专业深处，发现关键洞察", group: "共创 + 洞察", groupEn: "Partner × Insight", trait: "专精 + 适配", prop: "潜水头盔与深海探索", icon: "🤿", accent: "#8F2438", hat: "diver" },
+            PISR: { row: 0, col: 1, name: "引路人", tagline: "用专业知识，照亮思考路径", group: "共创 + 洞察", groupEn: "Partner × Insight", trait: "专精 + 复用", prop: "提灯与卷轴", icon: "🏮", accent: "#8F2438", hat: "lantern" },
+            PICT: { row: 0, col: 2, name: "参谋长", tagline: "整合多方信息，提供全局洞察", group: "共创 + 洞察", groupEn: "Partner × Insight", trait: "连接 + 适配", prop: "战略沙盘与卷轴", icon: "📜", accent: "#8F2438", hat: "strategist" },
+            PICR: { row: 0, col: 3, name: "编织者", tagline: "连接知识网络，编织新的可能", group: "共创 + 洞察", groupEn: "Partner × Insight", trait: "连接 + 复用", prop: "知识织锦与星络", icon: "🧶", accent: "#8F2438", hat: "weaver" },
+
+            PEST: { row: 1, col: 0, name: "巧匠", tagline: "与用户一起打磨，成就专业细节", group: "共创 + 执行", groupEn: "Partner × Execution", trait: "专精 + 适配", prop: "匠心工具与雕琢", icon: "⚒️", accent: "#9E2A2B", hat: "artisan" },
+            PESR: { row: 1, col: 1, name: "带练官", tagline: "按清晰方法，带你做完成", group: "共创 + 执行", groupEn: "Partner × Execution", trait: "专精 + 复用", prop: "方法秘籍与指引", icon: "🧭", accent: "#9E2A2B", hat: "coach" },
+            PECT: { row: 1, col: 2, name: "大管家", tagline: "协调资源步骤，让项目顺畅推进", group: "共创 + 执行", groupEn: "Partner × Execution", trait: "连接 + 适配", prop: "算盘账册与调度", icon: "📋", accent: "#9E2A2B", hat: "steward" },
+            PECR: { row: 1, col: 3, name: "协作家", tagline: "连接团队与流程，人人更高效", group: "共创 + 执行", groupEn: "Partner × Execution", trait: "连接 + 复用", prop: "协同拼图与连线", icon: "🧩", accent: "#9E2A2B", hat: "collab" },
+
+            AIST: { row: 2, col: 0, name: "侦探", tagline: "主动寻找线索，发现隐藏问题", group: "自驱 + 洞察", groupEn: "Agent × Insight", trait: "专精 + 适配", prop: "放大镜与线索图", icon: "🔍", accent: "#2B5B6C", hat: "detective" },
+            AISR: { row: 2, col: 1, name: "哨兵", tagline: "持续监测信号，及时发出提醒", group: "自驱 + 洞察", groupEn: "Agent × Insight", trait: "专精 + 复用", prop: "烽火警钟与监测仪", icon: "🔭", accent: "#2B5B6C", hat: "sentry" },
+            AICT: { row: 2, col: 2, name: "领航员", tagline: "看清复杂情境，指引前进方向", group: "自驱 + 洞察", groupEn: "Agent × Insight", trait: "连接 + 适配", prop: "航海舵盘与星图", icon: "☸️", accent: "#2B5B6C", hat: "navigator" },
+            AICR: { row: 2, col: 3, name: "瞭望塔", tagline: "站在更高视角，连接全局信息", group: "自驱 + 洞察", groupEn: "Agent × Insight", trait: "连接 + 复用", prop: "单筒望远镜与高台", icon: "🗼", accent: "#2B5B6C", hat: "tower" },
+
+            AEST: { row: 3, col: 0, name: "特工", tagline: "接到任务，快速精准执行", group: "自驱 + 执行", groupEn: "Agent × Execution", trait: "专精 + 适配", prop: "精密罗盘与任务令", icon: "🎯", accent: "#B07D2B", hat: "agent" },
+            AESR: { row: 3, col: 1, name: "自动工坊", tagline: "让重复的工作，稳定高效运行", group: "自驱 + 执行", groupEn: "Agent × Execution", trait: "专精 + 复用", prop: "精巧齿轮与自动机", icon: "⚙️", accent: "#B07D2B", hat: "workshop" },
+            AECT: { row: 3, col: 2, name: "调度官", tagline: "自主协调步骤，驱动复杂任务", group: "自驱 + 执行", groupEn: "Agent × Execution", trait: "连接 + 适配", prop: "星轨节点与令牌", icon: "🗺️", accent: "#B07D2B", hat: "dispatcher" },
+            AECR: { row: 3, col: 3, name: "总控制台", tagline: "连接多流程，持续驱动运行", group: "自驱 + 执行", groupEn: "Agent × Execution", trait: "连接 + 复用", prop: "中枢控制台与流光", icon: "🎛️", accent: "#B07D2B", hat: "console" }
+        };
+
+        const PERSONA_ORDER = [
+            "PIST", "PISR", "PICT", "PICR",
+            "PEST", "PESR", "PECT", "PECR",
+            "AIST", "AISR", "AICT", "AICR",
+            "AEST", "AESR", "AECT", "AECR"
+        ];
+
+        const AXES_META = {
+            PA: { name: "P / A 协作关系", left: "P", right: "A", leftLabel: "P 共创伙伴", rightLabel: "A 自驱智能体" },
+            IE: { name: "I / E 核心贡献", left: "I", right: "E", leftLabel: "I 洞察发现", rightLabel: "E 执行交付" },
+            SC: { name: "S / C 能力范围", left: "S", right: "C", leftLabel: "S 专精专家", rightLabel: "C 连接枢纽" },
+            TR: { name: "T / R 适配方式", left: "T", right: "R", leftLabel: "T 情境适配", rightLabel: "R 标准复用" }
+        };
+
+        /* =====================================================================
+         * 2. 双模式精确题库（严格对齐文档）
+         * ===================================================================== */
+        const QUESTIONS_MATCH = [
+            { id: "Q1", axis: "PA", text: "开始一项新任务时，你更希望 AI……", left: "和我一起讨论，边做边调", right: "我说清目标和边界，它自己推进" },
+            { id: "Q2", axis: "IE", text: "面对一大堆复杂信息时，你最希望 AI……", left: "帮我看清规律、异常和风险", right: "帮我整理成可以直接用的成果" },
+            { id: "Q3", axis: "SC", text: "挑选 AI 工具时，你更看重……", left: "把一件事做深做透", right: "把多个系统和环节串起来" },
+            { id: "Q4", axis: "PA", text: "重要结果交付之前，你更习惯……", left: "在过程中一直参与把关", right: "它做完后我再集中看结果" },
+            { id: "Q5", axis: "TR", text: "在不同项目之间切换时，你更想要……", left: "针对每个项目量身调整", right: "一套标准，拿来就能用" },
+            { id: "Q6", axis: "IE", text: "AI 最让你有成就感的时刻是……", left: "它帮我看见了我没注意到的东西", right: "它帮我做完了原本很耗时的工作" },
+            { id: "Q7", axis: "SC", text: "处理牵涉多方的复杂工作时，你更需要……", left: "一个把关键专业环节做透的专家", right: "一个让各个环节顺畅衔接的枢纽" },
+            { id: "Q8", axis: "PA", text: "你理想中的 AI 同事更像……", left: "和你一起做的伙伴", right: "替你去做的智能体" },
+            { id: "Q9", axis: "TR", text: "对于工具的设置，你更倾向……", left: "多花点时间设置，让它更贴合我", right: "通用规则，上手就能用" },
+            { id: "Q10", axis: "IE", text: "你觉得 AI 最重要的角色是……", left: "帮我看清该做什么", right: "帮我把决定的事做完" },
+            { id: "Q11", axis: "SC", text: "遇到一个跨团队的问题时，你更希望 AI……", left: "在我负责的那一块帮我做深做透", right: "帮我把各方的信息和进度串起来" },
+            { id: "Q12", axis: "TR", text: "一个好用的 AI 工具，你更希望它……", left: "越用越懂我和我的项目", right: "换个人、换个项目也一样好用" }
+        ];
+
+        const QUESTIONS_PRODUCT = [
+            { id: "P1", axis: "PA", text: "使用这个产品时，人在不在过程里？", left: "和你一起做：人一路参与，边做边调", right: "替你去做：交代目标后，AI 自己推进" },
+            { id: "P2", axis: "IE", text: "这个产品主要帮你想清楚，还是做出来？", left: "帮你看清：发现规律、异常和风险", right: "帮你做完：产出可以直接用的成果" },
+            { id: "P3", axis: "SC", text: "这个产品是把一件事做深，还是把多件事串起来？", left: "一件事做深：聚焦一个专业任务", right: "多件事串起：连接多个系统、角色或环节" },
+            { id: "P4", axis: "TR", text: "这个产品是为具体场景量身定制，还是一套标准到处复用？", left: "量身定制：贴合具体项目和场景", right: "标准复用：开箱即用，便于推广" }
+        ];
+
+        /* =====================================================================
+         * 3. 应用状态与海报切图引擎
+         * ===================================================================== */
+        let quizMode = "match"; // 'match' | 'product'
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let answers = [];
+        let currentResultCode = "PICT";
+        let lastScores = null;
+
+        // 海报切图缓存
+        let posterCroppedMap = {};
+        let usePosterArt = false;
+
+        /**
+         * 静默尝试加载同目录下的海报图片
+         */
+        function tryAutoLoadPoster() {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => {
+                slicePosterImage(img);
+            };
+            img.onerror = () => {
+                // 本地无同目录图片时静默使用原创古风小羊 SVG
+            };
+            img.src = "./星槎_AI产品人格图谱_古风版.jpg";
+        }
+
+        /**
+         * 用户手动上传本地海报图
+         */
+        function handlePosterUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    slicePosterImage(img);
+                    showToast("已成功导入海报并自动切出 16 只星槎小羊立绘！");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /**
+         * 使用 HTML5 Canvas 精准裁切 4x4 矩阵中的 16 只小羊角色
+         * 网格区域校准：x: 13.5% ~ 99%, y: 24% ~ 84.5%
+         */
+        function slicePosterImage(img) {
+            try {
+                const W = img.naturalWidth;
+                const H = img.naturalHeight;
+                const gridX = W * 0.135;
+                const gridY = H * 0.24;
+                const gridW = W * (0.99 - 0.135);
+                const gridH = H * (0.845 - 0.24);
+                const cellW = gridW / 4;
+                const cellH = gridH / 4;
+
+                const canvas = document.createElement("canvas");
+                canvas.width = 280;
+                canvas.height = 280;
+                const ctx = canvas.getContext("2d");
+
+                PERSONA_ORDER.forEach(code => {
+                    const p = PERSONAS[code];
+                    // 聚焦每格右侧小羊主体区域，避开左上角文字
+                    const sx = gridX + p.col * cellW + cellW * 0.22;
+                    const sy = gridY + p.row * cellH + cellH * 0.04;
+                    const sw = cellW * 0.76;
+                    const sh = cellH * 0.92;
+                    const size = Math.min(sw, sh);
+
+                    ctx.clearRect(0, 0, 280, 280);
+                    ctx.drawImage(img, sx, sy, size, size, 0, 0, 280, 280);
+                    posterCroppedMap[code] = canvas.toDataURL("image/jpeg", 0.92);
+                });
+
+                usePosterArt = true;
+                document.getElementById("poster-status-bar").classList.remove("hidden");
+                refreshActiveVisuals();
+            } catch (err) {
+                showToast("切图处理受限，已保留原创古风小羊立绘");
+            }
+        }
+
+        function toggleArtMode() {
+            usePosterArt = !usePosterArt;
+            document.getElementById("btn-toggle-art").textContent = usePosterArt ? "切换为矢量小羊" : "切换为海报切图";
+            refreshActiveVisuals();
+        }
+
+        function refreshActiveVisuals() {
+            if (!document.getElementById("view-matrix").classList.contains("hidden")) {
+                renderMatrix();
+            }
+            if (!document.getElementById("view-result").classList.contains("hidden")) {
+                renderResultCard(currentResultCode, lastScores, false);
+            }
+        }
+
+        /* =====================================================================
+         * 4. 原创古风小羊 SVG 吉祥物生成器（无海报时的精美默认立绘）
+         * ===================================================================== */
+        function getPersonaPortraitHTML(code, sizeClass = "w-full h-full") {
+            if (usePosterArt && posterCroppedMap[code]) {
+                return `<img src="${posterCroppedMap[code]}" alt="${code}" class="${sizeClass} object-cover">`;
+            }
+            const p = PERSONAS[code];
+            const robeColor = p.accent;
+            return `
+                <svg class="${sizeClass}" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="bg-${code}" cx="50%" cy="45%" r="55%">
+                            <stop offset="0%" stop-color="#FFFDF8"/>
+                            <stop offset="100%" stop-color="#EFE5D3"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="140" height="140" fill="url(#bg-${code})"/>
+                    <!-- 远山与星点 -->
+                    <path d="M0,115 Q35,88 72,108 Q105,85 140,105 L140,140 L0,140 Z" fill="${robeColor}" fill-opacity="0.12"/>
+                    <circle cx="24" cy="26" r="2" fill="#C89B3C" opacity="0.7"/>
+                    <circle cx="116" cy="24" r="1.5" fill="#C89B3C" opacity="0.6"/>
+
+                    <!-- 古风汉服披风 -->
+                    <path d="M36,138 C38,104 54,94 70,94 C86,94 102,104 104,138 Z" fill="${robeColor}"/>
+                    <path d="M56,95 L70,116 L84,95" fill="none" stroke="#F7F1E5" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M62,96 L70,108 L78,96" fill="none" stroke="#C89B3C" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- 卷曲羊角 -->
+                    <path d="M44,50 C30,44 28,62 40,64" fill="none" stroke="#B6895B" stroke-width="6.5" stroke-linecap="round"/>
+                    <path d="M96,50 C110,44 112,62 100,64" fill="none" stroke="#B6895B" stroke-width="6.5" stroke-linecap="round"/>
+
+                    <!-- 蓬松羊毛头顶 -->
+                    <circle cx="52" cy="48" r="13" fill="#FFFDF9" stroke="#D8C7B0" stroke-width="1.5"/>
+                    <circle cx="70" cy="43" r="15" fill="#FFFDF9" stroke="#D8C7B0" stroke-width="1.5"/>
+                    <circle cx="88" cy="48" r="13" fill="#FFFDF9" stroke="#D8C7B0" stroke-width="1.5"/>
+
+                    <!-- 垂耳 -->
+                    <ellipse cx="38" cy="68" rx="9" ry="5" transform="rotate(-20 38 68)" fill="#FFE6D5" stroke="#D8C7B0" stroke-width="1.5"/>
+                    <ellipse cx="102" cy="68" rx="9" ry="5" transform="rotate(20 102 68)" fill="#FFE6D5" stroke="#D8C7B0" stroke-width="1.5"/>
+
+                    <!-- 圆润脸庞 -->
+                    <ellipse cx="70" cy="70" rx="26" ry="23" fill="#FFF2E6" stroke="#D8C7B0" stroke-width="1.5"/>
+                    <!-- 眼睛与腮红 -->
+                    <circle cx="60" cy="68" r="3.2" fill="#1F2D3D"/>
+                    <circle cx="61" cy="67" r="1" fill="#FFFFFF"/>
+                    <circle cx="80" cy="68" r="3.2" fill="#1F2D3D"/>
+                    <circle cx="81" cy="67" r="1" fill="#FFFFFF"/>
+                    <ellipse cx="52" cy="75" rx="4.5" ry="2.5" fill="#E89A9A" opacity="0.55"/>
+                    <ellipse cx="88" cy="75" rx="4.5" ry="2.5" fill="#E89A9A" opacity="0.55"/>
+                    <!-- 微笑 -->
+                    <path d="M65,77 Q70,82 75,77" fill="none" stroke="#8F2438" stroke-width="2" stroke-linecap="round"/>
+
+                    <!-- 专属道具徽章 -->
+                    <circle cx="110" cy="110" r="16" fill="#FFFDF8" stroke="#C89B3C" stroke-width="2"/>
+                    <text x="110" y="116" text-anchor="middle" font-size="16">${p.icon}</text>
+                </svg>
+            `;
+        }
+
+        /* =====================================================================
+         * 5. 视图切换与问卷核心逻辑
+         * ===================================================================== */
+        function showView(viewName) {
+            ["home", "quiz", "result", "matrix"].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add("hidden");
+            });
+            document.getElementById(`view-${viewName}`).classList.remove("hidden");
+            if (viewName === "matrix") renderMatrix();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function startQuiz(mode) {
+            quizMode = mode;
+            currentQuestions = mode === "match" ? QUESTIONS_MATCH : QUESTIONS_PRODUCT;
+            currentIndex = 0;
+            answers = new Array(currentQuestions.length).fill(null);
+
+            document.getElementById("quiz-mode-badge").textContent = mode === "match" ? "My AI Match · 12题" : "现场产品人格测评 · 4题";
+            document.getElementById("quiz-mode-badge").className = mode === "match"
+                ? "px-3 py-1 rounded-full text-xs font-bold bg-[#8F2438] text-[#F7F1E5]"
+                : "px-3 py-1 rounded-full text-xs font-bold bg-[#2B5B6C] text-[#F7F1E5]";
+
+            const prodBox = document.getElementById("product-name-box");
+            if (mode === "product") {
+                prodBox.classList.remove("hidden");
+            } else {
+                prodBox.classList.add("hidden");
+            }
+
+            showView("quiz");
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+            const axisInfo = AXES_META[q.axis];
+
+            document.getElementById("quiz-axis-badge").textContent = axisInfo.name;
+            document.getElementById("quiz-progress-text").textContent = `${currentIndex + 1} / ${total}`;
+            document.getElementById("quiz-progress-bar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+            const qBox = document.getElementById("question-box");
+            qBox.classList.remove("fade-in");
+            void qBox.offsetWidth;
+            qBox.classList.add("fade-in");
+
+            document.getElementById("question-text").textContent = `${q.id}. ${q.text}`;
+            document.getElementById("pole-left-text").textContent = q.left;
+            document.getElementById("pole-right-text").textContent = q.right;
+
+            // 渲染 1 ~ 6 六点量表按钮
+            const scaleContainer = document.getElementById("likert-scale");
+            const selectedVal = answers[currentIndex];
+            scaleContainer.innerHTML = [1, 2, 3, 4, 5, 6].map(val => {
+                const isSelected = selectedVal === val;
+                const isLeft = val <= 3;
+                const baseBorder = isLeft ? "border-[#8F2438]/50 text-[#8F2438]" : "border-[#2B5B6C]/50 text-[#2B5B6C]";
+                const activeStyle = isLeft
+                    ? "bg-[#8F2438] text-[#F7F1E5] border-[#8F2438] shadow-md scale-105"
+                    : "bg-[#2B5B6C] text-[#F7F1E5] border-[#2B5B6C] shadow-md scale-105";
+                return `
+                    <button type="button" onclick="selectScore(${val})"
+                        class="likert-btn w-11 h-11 sm:w-13 sm:h-13 rounded-full border-2 font-serif-cn font-bold text-base sm:text-lg flex items-center justify-center cursor-pointer ${isSelected ? activeStyle : `bg-white/90 hover:bg-[#EFE5D3] ${baseBorder}`}">
+                        ${val}
+                    </button>
+                `;
+            }).join("");
+
+            document.getElementById("btn-prev").disabled = currentIndex === 0;
+            const nextBtn = document.getElementById("btn-next");
+            nextBtn.disabled = selectedVal === null;
+            nextBtn.textContent = currentIndex === total - 1 ? "揭晓人格结果 ✦" : "下一题 →";
+        }
+
+        function selectScore(val) {
+            answers[currentIndex] = val;
+            renderQuestion();
+
+            // 平滑自动跳转下一题（最后一题自动揭晓）
+            setTimeout(() => {
+                if (currentIndex < currentQuestions.length - 1) {
+                    currentIndex++;
+                    renderQuestion();
+                } else {
+                    calculateAndShowResult();
+                }
+            }, 220);
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (answers[currentIndex] === null) return;
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                calculateAndShowResult();
+            }
+        }
+
+        /**
+         * 严格按文档规则计算四轴平均分：<= 3.5 取左侧，> 3.5 取右侧
+         */
+        function calculateAndShowResult() {
+            const sums = { PA: 0, IE: 0, SC: 0, TR: 0 };
+            const counts = { PA: 0, IE: 0, SC: 0, TR: 0 };
+
+            currentQuestions.forEach((q, idx) => {
+                sums[q.axis] += answers[idx];
+                counts[q.axis] += 1;
+            });
+
+            const scores = {
+                PA: +(sums.PA / counts.PA).toFixed(2),
+                IE: +(sums.IE / counts.IE).toFixed(2),
+                SC: +(sums.SC / counts.SC).toFixed(2),
+                TR: +(sums.TR / counts.TR).toFixed(2)
+            };
+
+            const code =
+                (scores.PA <= 3.5 ? "P" : "A") +
+                (scores.IE <= 3.5 ? "I" : "E") +
+                (scores.SC <= 3.5 ? "S" : "C") +
+                (scores.TR <= 3.5 ? "T" : "R");
+
+            lastScores = scores;
+            renderResultCard(code, scores, false);
+            showView("result");
+        }
+
+        /**
+         * 获取四维完全互补的人格代码
+         */
+        function getOppositeCode(code) {
+            const map = { P: "A", A: "P", I: "E", E: "I", S: "C", C: "S", T: "R", R: "T" };
+            return code.split("").map(ch => map[ch]).join("");
+        }
+
+        /**
+         * 渲染结果详情页（支持测评结果与图谱点击预览两种场景）
+         */
+        function renderResultCard(code, scores = null, isPreview = false) {
+            currentResultCode = code;
+            const p = PERSONAS[code];
+            const oppCode = getOppositeCode(code);
+            const oppP = PERSONAS[oppCode];
+
+            // 顶部情境标签
+            const ctxLabel = document.getElementById("result-context-label");
+            if (isPreview) {
+                ctxLabel.textContent = "📜 16型图谱 · 人格详情预览";
+            } else if (quizMode === "product") {
+                const prodName = document.getElementById("product-name-input").value.trim();
+                ctxLabel.textContent = prodName ? `🚀 现场产品测评 · ${prodName}` : "🚀 现场产品人格测评结果";
+            } else {
+                ctxLabel.textContent = "✦ My AI Match · 你的星槎 AI 搭档";
+            }
+
+            document.getElementById("result-group-tag").textContent = `${p.group} (${p.groupEn})`;
+            document.getElementById("result-trait-tag").textContent = p.trait;
+            document.getElementById("result-portrait").innerHTML = getPersonaPortraitHTML(code);
+            document.getElementById("result-title").textContent = `${code} · ${p.name}`;
+            document.getElementById("result-tagline").textContent = `「${p.tagline}」`;
+            document.getElementById("result-prop").textContent = p.prop;
+
+            // 渲染四轴平衡条
+            const axisOrder = ["PA", "IE", "SC", "TR"];
+            const barsHTML = axisOrder.map((key, idx) => {
+                const meta = AXES_META[key];
+                const chosenLetter = code[idx];
+                const isLeft = chosenLetter === meta.left;
+                // 若为预览模式无实测分值，展示典型倾向位置 (2.0 或 5.0)
+                const scoreVal = scores ? scores[key] : (isLeft ? 2.0 : 5.0);
+                // 将 1~6 映射到 0%~100%
+                const pct = Math.max(4, Math.min(96, ((scoreVal - 1) / 5) * 100));
+
+                return `
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1">
+                            <span class="${isLeft ? 'font-bold text-[#8F2438]' : 'text-[#556372]'}">${meta.leftLabel}</span>
+                            <span class="text-[11px] font-mono text-[#556372]">${scores ? `均值 ${scoreVal}` : meta.name}</span>
+                            <span class="${!isLeft ? 'font-bold text-[#2B5B6C]' : 'text-[#556372]'}">${meta.rightLabel}</span>
+                        </div>
+                        <div class="relative w-full h-2.5 bg-[#EFE5D3] rounded-full border border-[#C89B3C]/30">
+                            <!-- 中线 3.5 -->
+                            <div class="absolute left-1/2 top-0 bottom-0 w-px bg-[#C89B3C]/60"></div>
+                            <!-- 指示点 -->
+                            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-2 border-[#F7F1E5] shadow ${isLeft ? 'bg-[#8F2438]' : 'bg-[#2B5B6C]'}" style="left: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            document.getElementById("result-axes-bars").innerHTML = barsHTML;
+
+            // 同频 & 互补搭档
+            document.getElementById("same-avatar").innerHTML = getPersonaPortraitHTML(code);
+            document.getElementById("same-name").textContent = `${code} · ${p.name}`;
+            document.getElementById("same-desc").textContent = p.tagline;
+
+            document.getElementById("opp-avatar").innerHTML = getPersonaPortraitHTML(oppCode);
+            document.getElementById("opp-name").textContent = `${oppCode} · ${oppP.name}`;
+            document.getElementById("opp-desc").textContent = oppP.tagline;
+            document.getElementById("opposite-card").onclick = () => previewPersona(oppCode);
+        }
+
+        function previewPersona(code) {
+            lastScores = null;
+            renderResultCard(code, null, true);
+            showView("result");
+        }
+
+        /* =====================================================================
+         * 6. 16型图谱矩阵渲染
+         * ===================================================================== */
+        function renderMatrix() {
+            const grid = document.getElementById("matrix-grid");
+            grid.innerHTML = PERSONA_ORDER.map(code => {
+                const p = PERSONAS[code];
+                return `
+                    <div onclick="previewPersona('${code}')" class="matrix-cell bg-[#F7F1E5]/90 border border-[#C89B3C]/40 rounded-2xl p-3 cursor-pointer flex flex-col items-center text-center">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-[#C89B3C]/40 bg-white mb-2">
+                            ${getPersonaPortraitHTML(code)}
+                        </div>
+                        <div class="text-[11px] font-bold tracking-wider" style="color: ${p.accent}">${code}</div>
+                        <div class="font-serif-cn font-bold text-sm text-[#1F2D3D] mb-0.5">${p.name}</div>
+                        <div class="text-[11px] text-[#556372] line-clamp-2 leading-snug">${p.tagline}</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        /* =====================================================================
+         * 7. 复制结果名片 & 投屏扫码弹窗 & Toast
+         * ===================================================================== */
+        function copyResultCard() {
+            const p = PERSONAS[currentResultCode];
+            const oppCode = getOppositeCode(currentResultCode);
+            const oppP = PERSONAS[oppCode];
+            const scoreLine = lastScores
+                ? `\n📊 四维分值：P/A ${lastScores.PA} | I/E ${lastScores.IE} | S/C ${lastScores.SC} | T/R ${lastScores.TR}`
+                : "";
+
+            const text = `✦【星槎 Launch Live · AI 产品人格】✦\n🎭 人格代码：${currentResultCode} · ${p.name}（${p.group} | ${p.trait}）\n💬 核心特质：${p.tagline}${scoreLine}\n🤝 互补搭档：${oppCode} · ${oppP.name}\n—— 四智汇流，星槎启航 · 让创新更快抵达患者`;
+
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast("结果名片已复制，快去分享吧！");
+            } catch (e) {
+                showToast("复制失败，请手动截图分享");
+            }
+            document.body.removeChild(ta);
+        }
+
+        function openQRModal() {
+            document.getElementById("qr-modal").classList.remove("hidden");
+            const url = window.location.href;
+            const isLocal = url.startsWith("file://") || url.startsWith("about:") || url.startsWith("blob:");
+            const localWrap = document.getElementById("qr-local-input-wrap");
+            if (isLocal) {
+                localWrap.classList.remove("hidden");
+                const customVal = document.getElementById("qr-custom-url").value.trim();
+                updateQRImage(customVal || "https://www.astrazeneca.com");
+            } else {
+                localWrap.classList.add("hidden");
+                updateQRImage(url);
+            }
+        }
+
+        function updateQRImage(targetUrl) {
+            const safeUrl = (targetUrl && targetUrl.trim()) ? targetUrl.trim() : "https://www.astrazeneca.com";
+            document.getElementById("qr-image").src =
+                `https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=8F2438&data=${encodeURIComponent(safeUrl)}`;
+        }
+
+        function closeQRModal() {
+            document.getElementById("qr-modal").classList.add("hidden");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.remove("opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add("opacity-0"), 2400);
+        }
+
+        // 页面初始化：静默尝试加载同目录海报切图
+        window.onload = function () {
+            tryAutoLoadPoster();
+        };
+    </script>
+</body>
+</html>
