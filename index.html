@@ -1041,6 +1041,10 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
 .pole-tag{font-size:17px!important;}
 .pole-desc{font-size:19px!important;font-weight:600;line-height:1.55;}
 .likert-hints span{font-size:16px!important;}
+
+/* v8 调整 */
+.brand-title span{font-size:14px!important;}
+.disclaimer{font-size:13px!important;}
 </style>
 </head>
 <body>
@@ -1051,16 +1055,15 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
 <header class="site-header">
   <div class="header-inner">
     <button class="brand-btn" onclick="showView('home')">
-      <span class="seal">星槎</span>
-      <div>
+            <div>
         <div class="brand-title">星槎 Launch Live <span>· R&amp;D China AI Product Persona</span></div>
         <div class="brand-sub">一叶星槎，万里星河，四智汇流，同赴未来。</div>
       </div>
     </button>
     <div class="nav-actions">
       <button type="button" class="nav-btn" id="nav-home" onclick="goHomeWithClouds()">⌂ 回到首页</button>
-      <button class="nav-btn" id="nav-matrix" onclick="showView('matrix')">📜 16型图谱</button>
-      <button class="nav-btn" id="nav-handbook" onclick="showView('handbook')">📖 8组手札</button>
+      <button class="nav-btn" id="nav-matrix" hidden style="display:none" onclick="showView('matrix')">📜 16型图谱</button>
+      <button class="nav-btn" id="nav-handbook" hidden style="display:none" onclick="showView('handbook')">📖 8组手札</button>
       <button class="nav-btn primary" onclick="openQRModal()">📱 投屏扫码</button>
     </div>
   </div>
@@ -1220,7 +1223,7 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
     <div class="parchment">
       <div class="result-top">
         <span id="result-context-label" class="pill-kicker" style="margin:0;letter-spacing:.04em;">✦ My AI Match · 你的星槎 AI 搭档</span>
-        <button id="result-group-jump-pill" class="nav-btn" onclick="jumpToHandbookGroup(currentResultCode)">互补组 01 · 共 08 组 ↗</button>
+        <button id="result-group-jump-pill" class="nav-btn" style="display:none" onclick="jumpToHandbookGroup(currentResultCode)">互补组 01 · 共 08 组 ↗</button>
       </div>
 
       <div class="result-hero">
@@ -1305,7 +1308,7 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
       <div class="action-grid">
         <button class="btn btn-red" onclick="exportResultPoster()">💾 保存高清结果图</button>
         <button class="btn btn-teal" onclick="copyResultCard()">📋 复制名片</button>
-        <button class="btn btn-soft" onclick="showView('matrix')">📜 16型图谱</button>
+        
         <button class="btn btn-white" onclick="showView('home')">🔄 重新测评</button>
       </div>
       <p class="disclaimer">12 题观众自测反映的是你偏好的 AI 合作方式，不是心理测评或能力排名。</p>
@@ -1367,8 +1370,8 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
 </main>
 
 <footer class="site-footer">
-  <div class="serif" style="letter-spacing:.12em;">四智汇流，星槎启航 · A HEALTHIER TOMORROW ACROSS NEW HORIZONS</div>
-  <div style="font-size:15px;margin-top:4px;">12 题观众自测反映的是你偏好的 AI 合作方式，不是心理测评或能力排名。</div>
+  <div class="serif" style="letter-spacing:.12em;font-size:14px;">四智汇流，星槎启航 · A HEALTHIER TOMORROW ACROSS NEW HORIZONS</div>
+  <div style="font-size:13px;margin-top:4px;">12 题观众自测反映的是你偏好的 AI 合作方式，不是心理测评或能力排名。</div>
 </footer>
 
 <!-- 原卡放大灯箱（支持 3D 活卡交互） -->
