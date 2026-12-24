@@ -9,7 +9,7 @@
   --bg: #F7F1E5;
   --bg-deep: #EFE5D3;
   --ink: #1F2D3D;
-  --muted: #556372;
+  --muted: #3E4A57;
   --red: #8F2438;
   --red-dark: #751C2D;
   --red-bright: #9E2A2B;
@@ -92,7 +92,7 @@ body.motion-off .top-stripe { animation: none; }
   color: var(--red-bright);
   font-family: var(--serif);
   font-weight: 900;
-  font-size: 13px;
+  font-size: 16px;
   letter-spacing: 1px;
   border-radius: 6px;
   background: rgba(158,42,43,.05);
@@ -100,14 +100,14 @@ body.motion-off .top-stripe { animation: none; }
   transform: rotate(-4deg);
   user-select: none;
 }
-.brand-title { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--ink); line-height: 1.2; }
-.brand-title span { color: var(--red); font-weight: 400; font-size: 13px; }
-.brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .05em; margin-top: 2px; }
+.brand-title { font-family: var(--serif); font-weight: 700; font-size: 21px; color: var(--ink); line-height: 1.2; }
+.brand-title span { color: var(--red); font-weight: 400; font-size: 16px; }
+.brand-sub { font-size: 15px; color: var(--muted); letter-spacing: .05em; margin-top: 2px; }
 .nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .nav-btn {
   padding: 7px 11px;
   border-radius: 12px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   background: var(--bg-deep);
   color: var(--ink);
@@ -158,21 +158,21 @@ body.motion-off .top-stripe { animation: none; }
   background: rgba(143,36,56,.10);
   border: 1px solid rgba(143,36,56,.25);
   color: var(--red);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: .12em;
   margin-bottom: 14px;
 }
 .hero h1 {
   font-family: var(--serif);
-  font-size: clamp(28px, 5vw, 44px);
+  font-size: clamp(35px,5vw,51px);
   font-weight: 900;
   margin: 0 0 10px;
   letter-spacing: .04em;
 }
 .hero-quote {
   font-family: var(--serif);
-  font-size: 15px;
+  font-size: 19px;
   color: var(--muted);
   max-width: 620px;
   margin: 0 auto 22px;
@@ -194,7 +194,7 @@ body.motion-off .top-stripe { animation: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 15px;
 }
 .axis-k-red { font-weight: 700; color: var(--red); }
 .axis-k-teal { font-weight: 700; color: var(--teal); }
@@ -217,7 +217,7 @@ body.motion-off .top-stripe { animation: none; }
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--bg);
   background: var(--red);
@@ -225,18 +225,18 @@ body.motion-off .top-stripe { animation: none; }
 .badge.teal { background: var(--teal); }
 .badge.dark { background: var(--ink); }
 .badge.soft { background: var(--bg-deep); color: var(--ink); border: 1px solid rgba(200,155,60,.4); }
-.mode-card h2 { font-family: var(--serif); font-size: 21px; font-weight: 700; margin: 0 0 8px; }
-.mode-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; line-height: 1.65; }
+.mode-card h2 { font-family: var(--serif); font-size: 26px; font-weight: 700; margin: 0 0 8px; }
+.mode-card p { font-size: 17px; color: var(--muted); margin: 0 0 18px; line-height: 1.65; }
 .mode-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-top: 14px;
   border-top: 1px solid rgba(200,155,60,.25);
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
-.mode-cta { font-size: 14px; font-weight: 700; color: var(--red); }
+.mode-cta { font-size: 18px; font-weight: 700; color: var(--red); }
 .mode-card.teal .mode-cta { color: var(--teal); }
 
 /* ==================== Official Card Frame + Live Card Engine ==================== */
@@ -373,7 +373,7 @@ body:not(.motion-off) .card-frame.live-subtle:hover {
   background: rgba(31,45,61,.74);
   border: 1px solid rgba(200,155,60,.65);
   color: #FBF3DF;
-  font-size: 10.5px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: .04em;
   display: inline-flex;
@@ -414,7 +414,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   -webkit-overflow-scrolling: touch;
 }
 .strip-item { flex: 0 0 192px; cursor: pointer; scroll-snap-align: start; }
-.strip-meta { display: flex; justify-content: space-between; align-items: center; padding: 5px 4px 0; font-size: 12px; }
+.strip-meta { display: flex; justify-content: space-between; align-items: center; padding: 5px 4px 0; font-size: 15px; }
 
 /* Quiz */
 .progress-track {
@@ -439,27 +439,27 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   padding: 14px;
   margin-bottom: 20px;
 }
-.prod-box label { display: block; font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+.prod-box label { display: block; font-size: 15px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
 .text-input {
   width: 100%;
   background: rgba(255,255,255,.88);
   border: 1px solid rgba(200,155,60,.45);
   border-radius: 10px;
   padding: 9px 12px;
-  font-size: 14px;
+  font-size: 18px;
   color: var(--ink);
   outline: none;
 }
 .text-input:focus { border-color: var(--red); }
-.q-title { font-family: var(--serif); font-size: clamp(19px, 3.2vw, 24px); font-weight: 700; margin: 0 0 20px; line-height: 1.4; }
+.q-title { font-family: var(--serif); font-size: clamp(24px,3.2vw,30px); font-weight: 700; margin: 0 0 20px; line-height: 1.4; }
 .poles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
 .pole-box { border-radius: 16px; padding: 13px 14px; }
 .pole-left { background: rgba(143,36,56,.08); border: 1px solid rgba(143,36,56,.22); }
 .pole-right { background: rgba(43,91,108,.08); border: 1px solid rgba(43,91,108,.22); text-align: right; }
-.pole-tag { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+.pole-tag { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
 .pole-left .pole-tag { color: var(--red); }
 .pole-right .pole-tag { color: var(--teal); }
-.pole-desc { font-size: 13px; font-weight: 500; line-height: 1.5; }
+.pole-desc { font-size: 16px; font-weight: 500; line-height: 1.5; }
 .likert-panel {
   background: rgba(247,241,229,.92);
   border: 1px solid rgba(200,155,60,.35);
@@ -475,20 +475,20 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   background: rgba(255,255,255,.92);
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 21px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: all .18s ease;
 }
-@media (min-width: 640px) { .likert-btn { width: 52px; height: 52px; font-size: 18px; } }
+@media (min-width: 640px) { .likert-btn { width: 52px; height: 52px; font-size: 22px; } }
 .likert-btn.left { border-color: rgba(143,36,56,.5); color: var(--red); }
 .likert-btn.right { border-color: rgba(43,91,108,.5); color: var(--teal); }
 .likert-btn:hover { transform: translateY(-2px) scale(1.05); background: var(--bg-deep); }
 .likert-btn.selected.left { background: var(--red); color: var(--bg); border-color: var(--red); transform: scale(1.06); box-shadow: 0 4px 12px rgba(143,36,56,.3); }
 .likert-btn.selected.right { background: var(--teal); color: var(--bg); border-color: var(--teal); transform: scale(1.06); box-shadow: 0 4px 12px rgba(43,91,108,.3); }
-.likert-hints { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 10px; }
+.likert-hints { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); margin-top: 10px; }
 .quiz-nav {
   margin-top: 22px;
   padding-top: 18px;
@@ -500,7 +500,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 .btn {
   padding: 10px 18px;
   border-radius: 12px;
-  font-size: 13.5px;
+  font-size: 17px;
   font-weight: 700;
   border: 1px solid transparent;
   cursor: pointer;
@@ -521,7 +521,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 .btn-white:hover { background: #fff; color: var(--ink); }
 .btn-ghost { background: transparent; color: var(--muted); }
 .btn-ghost:hover { background: var(--bg-deep); color: var(--ink); }
-.disclaimer { text-align: center; font-size: 11px; color: rgba(85,99,114,.85); margin-top: 16px; }
+.disclaimer { text-align: center; font-size: 15px; color: rgba(85,99,114,.85); margin-top: 16px; }
 
 /* Result Page */
 .result-top {
@@ -545,28 +545,28 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   border-radius: 999px;
   background: rgba(31,45,61,.74);
   color: var(--bg);
-  font-size: 11px;
+  font-size: 15px;
   backdrop-filter: blur(4px);
 }
 .tilt-tip {
   text-align: center;
-  font-size: 11px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 8px;
 }
 .code-pill {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 15px;
   padding: 3px 9px;
   border-radius: 6px;
   color: var(--bg);
   background: var(--red);
   letter-spacing: .08em;
 }
-.result-title { font-family: var(--serif); font-size: clamp(28px, 4.5vw, 36px); font-weight: 900; margin: 8px 0 10px; }
+.result-title { font-family: var(--serif); font-size: clamp(35px,4.5vw,41px); font-weight: 900; margin: 8px 0 10px; }
 .traits-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-.trait-chip { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; border: 1px solid; }
+.trait-chip { font-size: 15px; font-weight: 700; padding: 4px 10px; border-radius: 8px; border: 1px solid; }
 .trait-chip.red { background: rgba(143,36,56,.10); color: var(--red); border-color: rgba(143,36,56,.25); }
 .trait-chip.teal { background: rgba(43,91,108,.10); color: var(--teal); border-color: rgba(43,91,108,.25); }
 .sig-quote {
@@ -577,8 +577,8 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   padding: 12px 16px;
   box-shadow: 0 2px 8px rgba(31,45,61,.05);
 }
-.sig-label { font-size: 11px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
-.sig-text { font-family: var(--serif); font-size: 17px; font-weight: 700; margin: 0; line-height: 1.45; }
+.sig-label { font-size: 15px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+.sig-text { font-family: var(--serif); font-size: 21px; font-weight: 700; margin: 0; line-height: 1.45; }
 
 .reading-box {
   background: rgba(255,253,248,.92);
@@ -587,8 +587,8 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   padding: 18px 20px;
   margin-bottom: 20px;
 }
-.reading-box h3 { font-family: var(--serif); font-size: 17px; color: var(--red); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
-.reading-box p { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--ink); }
+.reading-box h3 { font-family: var(--serif); font-size: 21px; color: var(--red); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+.reading-box p { margin: 0; font-size: 18px; line-height: 1.85; color: var(--ink); }
 
 /* Bars */
 .bars-box {
@@ -599,7 +599,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   margin-bottom: 20px;
 }
 .bar-item + .bar-item { margin-top: 14px; }
-.bar-labels { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 6px; gap: 6px; }
+.bar-labels { display: flex; justify-content: space-between; align-items: center; font-size: 15px; margin-bottom: 6px; gap: 6px; }
 .bar-track { position: relative; width: 100%; height: 10px; background: var(--bg-deep); border-radius: 999px; border: 1px solid rgba(200,155,60,.3); }
 .bar-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(200,155,60,.7); }
 .bar-dot {
@@ -659,9 +659,9 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 @media (min-width: 768px) { .handoff-grid { grid-template-columns: 1fr 1fr; } }
 .handoff-card { background: rgba(255,253,248,.95); border-radius: 12px; padding: 14px; border: 1px solid rgba(143,36,56,.25); }
 .handoff-card.rev { border-color: rgba(43,91,108,.25); }
-.handoff-title { font-size: 12.5px; font-weight: 700; color: var(--red); margin-bottom: 6px; }
+.handoff-title { font-size: 16px; font-weight: 700; color: var(--red); margin-bottom: 6px; }
 .handoff-card.rev .handoff-title { color: var(--teal); }
-.handoff-text { font-size: 13px; line-height: 1.7; margin: 0; }
+.handoff-text { font-size: 16px; line-height: 1.7; margin: 0; }
 
 .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (min-width: 640px) { .action-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -681,7 +681,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 .f-pill {
   padding: 5px 10px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   border: 1px solid rgba(200,155,60,.4);
   background: var(--bg);
@@ -691,7 +691,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 .f-pill.active { background: var(--red); color: var(--bg); border-color: var(--red); }
 .matrix-headers { display: none; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 10px; text-align: center; }
 @media (min-width: 900px) { .matrix-headers.show-cols { display: grid; } }
-.matrix-col-h { font-size: 12px; font-weight: 700; color: var(--teal); background: rgba(239,229,211,.85); padding: 6px; border-radius: 8px; border: 1px solid rgba(200,155,60,.25); }
+.matrix-col-h { font-size: 15px; font-weight: 700; color: var(--teal); background: rgba(239,229,211,.85); padding: 6px; border-radius: 8px; border: 1px solid rgba(200,155,60,.25); }
 .matrix-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 600px) { .matrix-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1020px) { .matrix-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -705,7 +705,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   border: 1px solid rgba(200,155,60,.65);
   background: rgba(31,45,61,.74);
   color: #FBF3DF;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 999px;
@@ -737,7 +737,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   border-radius: 999px;
   background: var(--red);
   color: var(--bg);
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -789,7 +789,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   transform: translateX(-50%);
   background: var(--ink);
   color: var(--bg);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   padding: 10px 20px;
   border-radius: 999px;
@@ -807,7 +807,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   margin: 0 auto;
   padding: 8px 16px 32px;
   text-align: center;
-  font-size: 12px;
+  font-size: 15px;
   color: rgba(85,99,114,.82);
 }
 .fade-in { animation: fadeInUp .32s cubic-bezier(.16,1,.3,1) forwards; }
@@ -912,7 +912,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   border: 1px solid rgba(200,155,60,.72);
   background: rgba(31,45,61,.74);
   color: #FBF3DF;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
@@ -937,19 +937,19 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
   border-radius: 999px;
   background: linear-gradient(90deg, #8F2438, #B87F24);
   color: #FFF9EB;
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 700;
   box-shadow: 0 2px 6px rgba(0,0,0,.22);
 }
 
 
 /* 星槎古船 · 驶向星河 */
-.ship-title{font-family:var(--serif);font-size:22px;font-weight:700;margin:6px 0 4px;}
-.ship-sub{font-size:13px;color:var(--muted);margin:0 0 10px;}
+.ship-title{font-family:var(--serif);font-size:28px;font-weight:700;margin:6px 0 4px;}
+.ship-sub{font-size:16px;color:var(--muted);margin:0 0 10px;}
 .ship-stage{position:relative;border-radius:12px;overflow:hidden;background:#e9dfcc;}
 .ship-svg{display:block;width:100%;height:auto;}
 .ship-svg .hit{cursor:pointer;}
-.ship-svg .olbl{opacity:0;transition:opacity .3s;pointer-events:none;font-family:var(--serif);font-size:34px;font-weight:700;fill:#fbe8b8;text-anchor:middle;paint-order:stroke;stroke:#1a0f08;stroke-width:3px;}
+.ship-svg .olbl{opacity:0;transition:opacity .3s;pointer-events:none;font-family:var(--serif);font-size:39px;font-weight:700;fill:#fbe8b8;text-anchor:middle;paint-order:stroke;stroke:#1a0f08;stroke-width:3px;}
 .ship-svg .obj{cursor:pointer;outline:none;}
 .ship-svg .lift{transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .3s;}
 .ship-svg .halo{fill:url(#haloG);opacity:0;transition:opacity .3s;}
@@ -984,23 +984,23 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 @keyframes dust{from{transform:translate(0,0);opacity:1}to{transform:translate(-60px,30px);opacity:0}}
 .ship-svg .bg-drift{transform-origin:40% 60%;animation:camdrift 12s ease-in-out infinite;}
 @keyframes camdrift{0%,100%{transform:scale(1)}50%{transform:scale(1.015) translate(-4px,3px)}}
-.ship-tip{position:absolute;z-index:2;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(10,14,40,.78);border:1px solid rgba(255,215,130,.55);color:#fbe8b8;border-radius:10px;padding:8px 12px;font-size:12.5px;display:flex;flex-direction:column;gap:2px;}
-.ship-tip b{font-family:var(--serif);font-size:14px;}
-.prod-show{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--teal);text-align:center;letter-spacing:.06em;padding:4px 0;}
+.ship-tip{position:absolute;z-index:2;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(10,14,40,.78);border:1px solid rgba(255,215,130,.55);color:#fbe8b8;border-radius:10px;padding:8px 12px;font-size:16px;display:flex;flex-direction:column;gap:2px;}
+.ship-tip b{font-family:var(--serif);font-size:18px;}
+.prod-show{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--teal);text-align:center;letter-spacing:.06em;padding:4px 0;}
 .quiz-prod-fig{margin:18px 0 0;border-radius:12px;overflow:hidden;border:1px solid rgba(176,138,82,.5);}
 .quiz-prod-fig img{display:block;width:100%;height:auto;}
-.quiz-prod-fig figcaption{padding:8px 12px;font-family:var(--serif);font-size:14px;color:var(--teal);text-align:center;}
+.quiz-prod-fig figcaption{padding:8px 12px;font-family:var(--serif);font-size:18px;color:var(--teal);text-align:center;}
 .ship-legend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
 @media(min-width:768px){.ship-legend{grid-template-columns:repeat(4,1fr);}}
 .ship-legend .leg{text-align:left;padding:10px 12px;border:1px solid var(--teal);border-radius:10px;background:transparent;cursor:pointer;color:inherit;}
 .ship-legend .leg:hover,.ship-legend .leg:focus-visible,.ship-legend .leg.on{background:rgba(43,91,108,.12);outline:none;}
-.ship-legend .leg b{display:block;font-family:var(--serif);color:var(--teal);font-size:15px;}
-.ship-legend .leg span{font-size:11.5px;color:var(--muted);}
+.ship-legend .leg b{display:block;font-family:var(--serif);color:var(--teal);font-size:19px;}
+.ship-legend .leg span{font-size:15px;color:var(--muted);}
 @media (prefers-reduced-motion: reduce){.ship-stage *{animation:none!important;transition:none!important;}}
 
 /* 回到首页 */
 .quiz-home-row{margin:-4px 0 10px;}
-.home-link{background:none;border:none;padding:4px 0;font-size:13px;color:var(--teal);cursor:pointer;font-weight:700;}
+.home-link{background:none;border:none;padding:4px 0;font-size:16px;color:var(--teal);cursor:pointer;font-weight:700;}
 .home-link:hover,.home-link:focus-visible{text-decoration:underline;outline:none;}
 .btn-home{background:transparent;color:var(--teal);border:1px solid var(--teal);}
 .btn-home:hover{background:rgba(43,91,108,.1);}
@@ -1020,13 +1020,27 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 #cloud-veil .m3{animation:mist-flow 5.5s linear infinite;opacity:.55;top:-6%;}
 @keyframes mist-flow{from{-webkit-transform:translate3d(-12%,0,0);transform:translate3d(-12%,0,0)}to{-webkit-transform:translate3d(12%,0,0);transform:translate3d(12%,0,0)}}
 #cloud-veil .veil-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);text-align:center;opacity:0;filter:blur(6px);transition:opacity .9s ease,filter .9s ease,transform 1.2s ease;font-family:var(--serif);color:#2e241b;white-space:nowrap;}
-#cloud-veil .veil-title b{display:block;font-size:clamp(34px,9vw,64px);letter-spacing:.42em;padding-left:.42em;font-weight:700;text-shadow:0 0 22px rgba(255,250,236,.95),0 0 4px rgba(255,250,236,.9);}
-#cloud-veil .veil-title span{display:block;margin-top:10px;font-size:clamp(12px,3vw,16px);letter-spacing:.2em;color:#5b4a3a;text-shadow:0 0 10px #fff8ea;}
+#cloud-veil .veil-title b{display:block;font-size:clamp(39px,9vw,74px);letter-spacing:.42em;padding-left:.42em;font-weight:700;text-shadow:0 0 22px rgba(255,250,236,.95),0 0 4px rgba(255,250,236,.9);}
+#cloud-veil .veil-title span{display:block;margin-top:10px;font-size:clamp(15px,3vw,20px);letter-spacing:.2em;color:#5b4a3a;text-shadow:0 0 10px #fff8ea;}
 #cloud-veil .veil-title i{display:block;width:120px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#8f2438,transparent);}
 #cloud-veil.cover .veil-title{opacity:1;filter:blur(0);transform:translate(-50%,-50%);transition-delay:.5s;}
 #cloud-veil.part .veil-title{opacity:0;filter:blur(8px);transform:translate(-50%,-56%);transition-delay:0s;}
 @media (prefers-reduced-motion: reduce){#cloud-veil .mist{animation:none!important;}#cloud-veil .scene{transition:opacity .6s ease!important;}}
 @media (max-width:760px){#cloud-veil .mist{left:-110%;width:320%;}#cloud-veil .scene{filter:sepia(.25) brightness(.92);}}
+
+/* 大字号 · 老花眼友好 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{line-height:1.7;}
+button,input,select,textarea,label{font-size:max(16px,1em);}
+@media (max-width:760px){
+ label,.option,.opt,.choice,[class*="option"],[class*="choice"]{line-height:1.6;}
+ button{min-height:44px;}
+}
+
+/* 题目左右描述再放大 */
+.pole-tag{font-size:17px!important;}
+.pole-desc{font-size:19px!important;font-weight:600;line-height:1.55;}
+.likert-hints span{font-size:16px!important;}
 </style>
 </head>
 <body>
@@ -1073,7 +1087,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
         <div>
           <div class="card-top-row">
             <span class="badge">观众个人互动</span>
-            <span style="font-size:12px;color:var(--muted);">12 题 · 约 2 分钟</span>
+            <span style="font-size:15px;color:var(--muted);">12 题 · 约 2 分钟</span>
           </div>
           <h2>My AI Match · 寻找你的星槎 AI 搭档</h2>
           <p>根据你偏好的 AI 合作方式，解锁你的专属星槎高清原卡与「与你同频」解读，并匹配前两维互补（P↔A、I↔E）的接棒搭档。</p>
@@ -1089,7 +1103,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
     <div class="parchment ship-wrap" id="xc-ship">
       <div class="card-top-row">
         <span class="badge teal">现场发布测评 · 四智同舟</span>
-        <span style="font-size:12px;color:var(--muted);">选中船上物件 · 点击进入该产品问卷</span>
+        <span style="font-size:15px;color:var(--muted);">选中船上物件 · 点击进入该产品问卷</span>
       </div>
       <h2 class="ship-title">星槎号 · 云海星河</h2>
       <p class="ship-sub">一叶星槎，万里星河 —— 古木星槎载着四件法器横渡云海。选中物件会浮起，点击即可为该产品做人格测评。</p>
@@ -1138,8 +1152,8 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
     <div class="parchment">
       <div class="strip-head">
         <div>
-          <div style="font-size:13px;font-weight:700;color:var(--red);">✦ 星槎人格手札 · 16张高清原卡</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:3px;">点击任意小羊原卡即可放大预览、细读「与你同频」与「接棒指南」</div>
+          <div style="font-size:16px;font-weight:700;color:var(--red);">✦ 星槎人格手札 · 16张高清原卡</div>
+          <div style="font-size:15px;color:var(--muted);margin-top:3px;">点击任意小羊原卡即可放大预览、细读「与你同频」与「接棒指南」</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="nav-btn" onclick="showView('handbook')">📖 8组互补手札</button>
@@ -1158,7 +1172,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
           <span id="quiz-mode-badge" class="badge">My AI Match · 12题</span>
           <span id="quiz-axis-badge" class="badge soft">P / A 协作关系</span>
         </div>
-        <span id="quiz-progress-text" class="serif" style="font-weight:700;font-size:15px;color:var(--red);">1 / 12</span>
+        <span id="quiz-progress-text" class="serif" style="font-weight:700;font-size:19px;color:var(--red);">1 / 12</span>
       </div>
 
       <div class="progress-track">
@@ -1223,7 +1237,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span id="result-code-badge" class="code-pill">PIST</span>
-            <span id="result-group-en" style="font-size:12px;color:var(--muted);">共创 + 洞察 · Partner × Insight</span>
+            <span id="result-group-en" style="font-size:15px;color:var(--muted);">共创 + 洞察 · Partner × Insight</span>
           </div>
           <h2 id="result-title" class="result-title">深潜者羊</h2>
           <div id="result-traits-row" class="traits-row"></div>
@@ -1231,7 +1245,7 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
             <div class="sig-label">✦ 它的开场白</div>
             <p id="result-signature" class="sig-text">「...」</p>
           </blockquote>
-          <div style="font-size:12.5px;color:var(--muted);"><span style="color:var(--gold);">◆</span> <span id="result-tagline"></span></div>
+          <div style="font-size:16px;color:var(--muted);"><span style="color:var(--gold);">◆</span> <span id="result-tagline"></span></div>
         </div>
       </div>
 
@@ -1242,8 +1256,8 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 
       <div class="bars-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:6px;">
-          <strong class="serif" style="font-size:14px;">四维能量分布（1 ← 3.5 → 6）</strong>
-          <span style="font-size:11px;color:var(--muted);">≤ 3.5 取左侧，&gt; 3.5 取右侧</span>
+          <strong class="serif" style="font-size:18px;">四维能量分布（1 ← 3.5 → 6）</strong>
+          <span style="font-size:15px;color:var(--muted);">≤ 3.5 取左侧，&gt; 3.5 取右侧</span>
         </div>
         <div id="result-axes-bars"></div>
       </div>
@@ -1252,12 +1266,12 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
         <div class="comp-head">
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="badge teal" style="font-size:11px;">互补接棒搭档</span>
-              <strong id="comp-group-label" class="serif" style="font-size:15px;">互补组 01</strong>
+              <span class="badge teal" style="font-size:15px;">互补接棒搭档</span>
+              <strong id="comp-group-label" class="serif" style="font-size:19px;">互补组 01</strong>
             </div>
-            <div id="comp-rule-desc" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+            <div id="comp-rule-desc" style="font-size:15px;color:var(--muted);margin-top:4px;"></div>
           </div>
-          <button onclick="jumpToHandbookGroup(currentResultCode)" style="background:none;border:none;color:var(--teal);font-weight:700;font-size:12px;text-decoration:underline;cursor:pointer;">双端对照阅读手札 &rarr;</button>
+          <button onclick="jumpToHandbookGroup(currentResultCode)" style="background:none;border:none;color:var(--teal);font-weight:700;font-size:15px;text-decoration:underline;cursor:pointer;">双端对照阅读手札 &rarr;</button>
         </div>
 
         <div id="opposite-card" class="comp-partner">
@@ -1268,11 +1282,11 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
           <div class="comp-info">
             <div class="comp-title-row">
               <span id="opp-code-badge" class="code-pill">AEST</span>
-              <strong id="opp-name" class="serif" style="font-size:18px;">特工羊</strong>
+              <strong id="opp-name" class="serif" style="font-size:22px;">特工羊</strong>
             </div>
-            <div id="opp-signature" class="serif" style="font-size:14px;font-weight:700;color:var(--red);margin-bottom:6px;"></div>
-            <div id="opp-traits" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
-            <div style="font-size:12px;font-weight:700;color:var(--teal);">点击切换查看它的完整解读 &rarr;</div>
+            <div id="opp-signature" class="serif" style="font-size:18px;font-weight:700;color:var(--red);margin-bottom:6px;"></div>
+            <div id="opp-traits" style="font-size:15px;color:var(--muted);margin-bottom:8px;"></div>
+            <div style="font-size:15px;font-weight:700;color:var(--teal);">点击切换查看它的完整解读 &rarr;</div>
           </div>
         </div>
 
@@ -1303,19 +1317,19 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
     <div class="parchment">
       <div class="strip-head" style="margin-bottom:18px;">
         <div>
-          <h2 class="serif" style="margin:0;font-size:24px;font-weight:900;">星槎 · 16型 AI 产品人格图谱</h2>
-          <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">点击任意高清原卡，即可查看「与你同频」深度解读与「前两维互补」接棒指南</p>
+          <h2 class="serif" style="margin:0;font-size:30px;font-weight:900;">星槎 · 16型 AI 产品人格图谱</h2>
+          <p style="margin:4px 0 0;font-size:15px;color:var(--muted);">点击任意高清原卡，即可查看「与你同频」深度解读与「前两维互补」接棒指南</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btn-matrix-density" class="btn btn-red" style="padding:7px 14px;font-size:12px;" onclick="toggleMatrixDensity()">🔍 切换2列超清大图</button>
-          <button class="btn btn-teal" style="padding:7px 14px;font-size:12px;" onclick="showView('handbook')">📖 8组互补手札</button>
-          <button class="btn btn-soft" style="padding:7px 14px;font-size:12px;" onclick="showView('home')">返回首页</button>
+          <button id="btn-matrix-density" class="btn btn-red" style="padding:7px 14px;font-size:15px;" onclick="toggleMatrixDensity()">🔍 切换2列超清大图</button>
+          <button class="btn btn-teal" style="padding:7px 14px;font-size:15px;" onclick="showView('handbook')">📖 8组互补手札</button>
+          <button class="btn btn-soft" style="padding:7px 14px;font-size:15px;" onclick="showView('home')">返回首页</button>
         </div>
       </div>
 
       <div class="filter-bar">
         <div id="matrix-filter-bar" class="filter-pills"></div>
-        <input type="text" id="matrix-search" class="text-input" style="max-width:230px;padding:7px 11px;font-size:12px;" oninput="renderMatrix()" placeholder="搜索代码或名称，如 PICT / 参谋...">
+        <input type="text" id="matrix-search" class="text-input" style="max-width:230px;padding:7px 11px;font-size:15px;" oninput="renderMatrix()" placeholder="搜索代码或名称，如 PICT / 参谋...">
       </div>
 
       <div id="matrix-col-headers" class="matrix-headers show-cols">
@@ -1333,16 +1347,16 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
     <div class="parchment">
       <div class="strip-head" style="margin-bottom:12px;">
         <div>
-          <div style="font-size:12px;font-weight:700;color:var(--red);letter-spacing:.08em;">星槎人格手札 · 互补组 01 — 08</div>
-          <h2 class="serif" style="margin:4px 0 0;font-size:25px;font-weight:900;">十六种人格解读与互补手札</h2>
-          <p style="margin:6px 0 0;font-size:13px;color:var(--muted);">同一组，从两端看。带入你的自测代码，先读「与你同频」，再读它如何和另一只羊接棒。</p>
+          <div style="font-size:15px;font-weight:700;color:var(--red);letter-spacing:.08em;">星槎人格手札 · 互补组 01 — 08</div>
+          <h2 class="serif" style="margin:4px 0 0;font-size:31px;font-weight:900;">十六种人格解读与互补手札</h2>
+          <p style="margin:6px 0 0;font-size:16px;color:var(--muted);">同一组，从两端看。带入你的自测代码，先读「与你同频」，再读它如何和另一只羊接棒。</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-soft" style="padding:7px 14px;font-size:12px;" onclick="showView('matrix')">📜 4×4图谱</button>
-          <button class="btn btn-red" style="padding:7px 14px;font-size:12px;" onclick="showView('home')">返回测评</button>
+          <button class="btn btn-soft" style="padding:7px 14px;font-size:15px;" onclick="showView('matrix')">📜 4×4图谱</button>
+          <button class="btn btn-red" style="padding:7px 14px;font-size:15px;" onclick="showView('home')">返回测评</button>
         </div>
       </div>
-      <div style="background:rgba(43,91,108,.08);border:1px solid rgba(43,91,108,.24);border-radius:12px;padding:10px 14px;font-size:12px;margin-bottom:14px;">
+      <div style="background:rgba(43,91,108,.08);border:1px solid rgba(43,91,108,.24);border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:14px;">
         <strong style="color:var(--teal);">互补规则：</strong>同时翻转前两维（P ↔ A，I ↔ E），保留后两维（S/C 与 T/R），组成 8 对高效接棒拍档。
       </div>
       <div id="handbook-nav-pills" class="filter-pills"></div>
@@ -1354,14 +1368,14 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 
 <footer class="site-footer">
   <div class="serif" style="letter-spacing:.12em;">四智汇流，星槎启航 · A HEALTHIER TOMORROW ACROSS NEW HORIZONS</div>
-  <div style="font-size:11px;margin-top:4px;">12 题观众自测反映的是你偏好的 AI 合作方式，不是心理测评或能力排名。</div>
+  <div style="font-size:15px;margin-top:4px;">12 题观众自测反映的是你偏好的 AI 合作方式，不是心理测评或能力排名。</div>
 </footer>
 
 <!-- 原卡放大灯箱（支持 3D 活卡交互） -->
 <div id="card-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCardModal()">
   <div class="parchment modal-box fade-in" style="padding:20px;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-      <strong id="modal-card-title" class="serif" style="font-size:16px;"></strong>
+      <strong id="modal-card-title" class="serif" style="font-size:20px;"></strong>
       <button onclick="closeCardModal()" class="nav-btn" style="border-radius:999px;padding:4px 10px;">✕</button>
     </div>
     <div class="live-stage" style="margin-bottom:14px;">
@@ -1373,10 +1387,10 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-      <span id="modal-card-sig" class="serif" style="font-size:13.5px;font-weight:700;color:var(--red);"></span>
+      <span id="modal-card-sig" class="serif" style="font-size:17px;font-weight:700;color:var(--red);"></span>
       <div style="display:flex;gap:8px;">
-        <button class="btn btn-red" style="padding:8px 14px;font-size:12px;" onclick="downloadRawCard(modalCardCode)">💾 下载此高清原卡</button>
-        <button class="btn btn-soft" style="padding:8px 14px;font-size:12px;" onclick="closeCardModal()">关闭</button>
+        <button class="btn btn-red" style="padding:8px 14px;font-size:15px;" onclick="downloadRawCard(modalCardCode)">💾 下载此高清原卡</button>
+        <button class="btn btn-soft" style="padding:8px 14px;font-size:15px;" onclick="closeCardModal()">关闭</button>
       </div>
     </div>
   </div>
@@ -1386,17 +1400,17 @@ body.motion-off .live-dot { animation: none; background: #9AA7B4; box-shadow: no
 <div id="qr-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeQRModal()">
   <div class="parchment modal-box sm fade-in" style="padding:24px;">
     <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;">
-      <span class="seal" style="width:26px;height:26px;font-size:10px;">星槎</span>
-      <h3 class="serif" style="margin:0;font-size:19px;">会议室大屏扫码互动</h3>
+      <span class="seal" style="width:26px;height:26px;font-size:15px;">星槎</span>
+      <h3 class="serif" style="margin:0;font-size:24px;">会议室大屏扫码互动</h3>
     </div>
-    <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">手机扫描下方二维码，立即开启星槎 AI 产品人格测评</p>
+    <p style="font-size:15px;color:var(--muted);margin:0 0 14px;">手机扫描下方二维码，立即开启星槎 AI 产品人格测评</p>
     <div class="qr-frame">
       <img id="qr-image" src="" alt="扫码参与测评" onerror="this.style.display='none';document.getElementById('qr-fallback-msg').classList.remove('hidden');">
-      <div id="qr-fallback-msg" class="hidden" style="font-size:12px;color:var(--muted);padding:10px;">离线状态下暂无法生成在线二维码，部署到 GitHub Pages 后即可扫码打开。</div>
+      <div id="qr-fallback-msg" class="hidden" style="font-size:15px;color:var(--muted);padding:10px;">离线状态下暂无法生成在线二维码，部署到 GitHub Pages 后即可扫码打开。</div>
     </div>
     <div id="qr-local-input-wrap" class="hidden" style="text-align:left;margin-bottom:14px;background:var(--bg);padding:10px;border-radius:12px;border:1px solid rgba(200,155,60,.4);">
-      <label style="display:block;font-size:11px;font-weight:700;color:var(--red);margin-bottom:5px;">当前为本地打开，输入部署后的网址可更新二维码：</label>
-      <input type="text" id="qr-custom-url" class="text-input" style="font-size:12px;padding:6px 10px;" placeholder="https://..." oninput="updateQRImage(this.value)">
+      <label style="display:block;font-size:15px;font-weight:700;color:var(--red);margin-bottom:5px;">当前为本地打开，输入部署后的网址可更新二维码：</label>
+      <input type="text" id="qr-custom-url" class="text-input" style="font-size:15px;padding:6px 10px;" placeholder="https://..." oninput="updateQRImage(this.value)">
     </div>
     <button class="btn btn-red" style="width:100%;" onclick="closeQRModal()">关闭窗口</button>
   </div>
@@ -2100,9 +2114,9 @@ function renderCardMediaHTML(code, allowVideo) {
 function buildFallbackCardHTML(code) {
   const p = PERSONAS[code];
   return `<div class="fallback-art">
-    <div class="mono" style="font-size:18px;font-weight:900;color:${p.accent};letter-spacing:.08em;">${code}</div>
-    <div class="serif" style="font-size:26px;font-weight:900;margin:4px 0 8px;">${p.name}</div>
-    <div style="font-size:12px;color:#556372;">${p.tagline}</div>
+    <div class="mono" style="font-size:22px;font-weight:900;color:${p.accent};letter-spacing:.08em;">${code}</div>
+    <div class="serif" style="font-size:32px;font-weight:900;margin:4px 0 8px;">${p.name}</div>
+    <div style="font-size:15px;color:#556372;">${p.tagline}</div>
   </div>`;
 }
 
@@ -2298,7 +2312,7 @@ function renderHomeStrip() {
       </div>
       <div class="strip-meta">
         <strong class="serif">${code} · ${p.sheepName}</strong>
-        <span style="font-size:11px;color:var(--muted);">组0${p.groupNum}</span>
+        <span style="font-size:15px;color:var(--muted);">组0${p.groupNum}</span>
       </div>
     </div>`;
   }).join("");
@@ -2460,7 +2474,7 @@ function renderResultCard(code, scores, isPreview, playFlip) {
     return `<div class="bar-item">
       <div class="bar-labels">
         <span style="${leftStyle}">${meta.leftLabel}</span>
-        <span class="mono" style="font-size:11px;color:var(--muted);">${scores ? '均值 ' + scoreVal : meta.name} · <span style="color:${idx < 2 ? 'var(--red)' : 'var(--teal)'};">${flipTag}</span></span>
+        <span class="mono" style="font-size:15px;color:var(--muted);">${scores ? '均值 ' + scoreVal : meta.name} · <span style="color:${idx < 2 ? 'var(--red)' : 'var(--teal)'};">${flipTag}</span></span>
         <span style="${rightStyle}">${meta.rightLabel}</span>
       </div>
       <div class="bar-track">
@@ -2540,7 +2554,7 @@ function renderMatrix() {
 
   const grid = document.getElementById("matrix-grid");
   if (!filtered.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 0;color:var(--muted);font-size:13.5px;">没有找到匹配的人格卡片，试试清空筛选条件。</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 0;color:var(--muted);font-size:17px;">没有找到匹配的人格卡片，试试清空筛选条件。</div>`;
     return;
   }
   grid.innerHTML = filtered.map(function(code){
@@ -2555,13 +2569,13 @@ function renderMatrix() {
           <button type="button" class="matrix-zoom-btn" onclick="event.stopPropagation();openCardModal('${code}')" title="点击放大查看超清原卡">🔍 放大</button>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <span class="mono" style="font-size:11px;font-weight:700;color:${p.accent};">${code}</span>
-          <span style="font-size:10px;padding:2px 6px;border-radius:6px;background:var(--bg-deep);color:var(--muted);">互补组 0${p.groupNum}</span>
+          <span class="mono" style="font-size:15px;font-weight:700;color:${p.accent};">${code}</span>
+          <span style="font-size:15px;padding:2px 6px;border-radius:6px;background:var(--bg-deep);color:var(--muted);">互补组 0${p.groupNum}</span>
         </div>
-        <div class="serif" style="font-weight:700;font-size:16px;margin-bottom:4px;">${p.sheepName}</div>
-        <div style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:10px;">「${p.signature}」</div>
+        <div class="serif" style="font-weight:700;font-size:20px;margin-bottom:4px;">${p.sheepName}</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.5;margin-bottom:10px;">「${p.signature}」</div>
       </div>
-      <div style="padding-top:8px;border-top:1px solid rgba(200,155,60,.22);display:flex;justify-content:space-between;font-size:11px;">
+      <div style="padding-top:8px;border-top:1px solid rgba(200,155,60,.22);display:flex;justify-content:space-between;font-size:15px;">
         <span style="color:var(--teal);font-weight:600;">🤝 ${compP.code} ${compP.name}</span>
         <span style="color:var(--red);font-weight:700;">详读 &rarr;</span>
       </div>
@@ -2594,20 +2608,20 @@ function renderHandbook() {
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="code-pill" style="background:${p.accent};">${code}</span>
-              <strong class="serif" style="font-size:20px;">${p.sheepName}</strong>
+              <strong class="serif" style="font-size:25px;">${p.sheepName}</strong>
             </div>
-            <button onclick="previewPersona('${code}')" style="background:none;border:none;color:var(--red);font-size:12px;font-weight:700;cursor:pointer;">单卡详情 &rarr;</button>
+            <button onclick="previewPersona('${code}')" style="background:none;border:none;color:var(--red);font-size:15px;font-weight:700;cursor:pointer;">单卡详情 &rarr;</button>
           </div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">${p.traits.join(" · ")}</div>
-          <div class="serif" style="font-size:14px;font-weight:700;color:var(--red);background:rgba(143,36,56,.06);border-left:3px solid var(--red);padding:8px 12px;border-radius:0 10px 10px 0;margin-bottom:12px;">「${p.signature}」</div>
+          <div style="font-size:15px;color:var(--muted);margin-bottom:10px;">${p.traits.join(" · ")}</div>
+          <div class="serif" style="font-size:18px;font-weight:700;color:var(--red);background:rgba(143,36,56,.06);border-left:3px solid var(--red);padding:8px 12px;border-radius:0 10px 10px 0;margin-bottom:12px;">「${p.signature}」</div>
           <div style="margin-bottom:12px;">
-            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">✦ 与你同频</div>
-            <p style="margin:0;font-size:13px;line-height:1.75;color:var(--ink);">${p.reading}</p>
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">✦ 与你同频</div>
+            <p style="margin:0;font-size:16px;line-height:1.75;color:var(--ink);">${p.reading}</p>
           </div>
         </div>
         <div style="background:rgba(43,91,108,.07);border:1px solid rgba(43,91,108,.22);border-radius:12px;padding:12px;">
-          <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:4px;">🤝 ${p.handoffTitle}</div>
-          <p style="margin:0;font-size:12.5px;line-height:1.7;color:var(--ink);">${p.handoff}</p>
+          <div style="font-size:15px;font-weight:700;color:var(--teal);margin-bottom:4px;">🤝 ${p.handoffTitle}</div>
+          <p style="margin:0;font-size:16px;line-height:1.7;color:var(--ink);">${p.handoff}</p>
         </div>
       </div>`;
     }).join("");
@@ -2615,12 +2629,12 @@ function renderHandbook() {
     return `<article id="handbook-group-${g.num}" class="parchment" style="scroll-margin-top:84px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="badge dark" style="font-size:11px;">互补组 ${gPad} / 08</span>
-          <h3 class="serif" style="margin:0;font-size:21px;font-weight:900;">${g.title}</h3>
+          <span class="badge dark" style="font-size:15px;">互补组 ${gPad} / 08</span>
+          <h3 class="serif" style="margin:0;font-size:26px;font-weight:900;">${g.title}</h3>
         </div>
-        <span style="font-size:12px;font-weight:700;color:var(--teal);">保留：${g.sharedShort}</span>
+        <span style="font-size:15px;font-weight:700;color:var(--teal);">保留：${g.sharedShort}</span>
       </div>
-      <p style="margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(200,155,60,.25);font-size:12px;color:var(--muted);">${g.shared}</p>
+      <p style="margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid rgba(200,155,60,.25);font-size:15px;color:var(--muted);">${g.shared}</p>
       <div class="hb-pair">${pairHTML}</div>
     </article>`;
   }).join("");
