@@ -1049,6 +1049,33 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
 .pole-tag{font-size:15px!important;font-weight:400!important;}
 
 .pole-desc{font-size:17px!important;font-weight:400!important;}
+
+/* v13 */
+.brand-title{font-size:19px!important;}
+.hero h1{font-size:clamp(30px,4.4vw,44px)!important;}
+.q-title{font-size:clamp(21px,2.8vw,26px)!important;}
+.mode-card h2{display:inline-block;background:var(--red);color:#fff!important;font-size:22px!important;padding:6px 16px;border-radius:10px;letter-spacing:.03em;}
+.ship-title{display:inline-block;background:#1f3550;color:#fff!important;font-size:24px!important;padding:6px 16px;border-radius:10px;letter-spacing:.06em;}
+.prod-show .pn-main{display:block;font-size:22px;}
+.prod-show .pn-sub{display:block;font-size:16px;font-weight:500;letter-spacing:.02em;margin-top:2px;}
+.ship-tip{font-size:14px!important;}
+.ship-tip b{font-size:15px!important;}
+.ship-legend .leg b{font-size:17px!important;}
+.ship-legend .leg span{font-size:14px!important;}
+
+/* v14 整卡配色 */
+.mode-card h2,.ship-title{display:block!important;background:none!important;padding:0!important;border-radius:0!important;}
+.parchment.mode-card{background:#8F2438!important;background-image:none!important;border-color:#751C2D!important;color:#fff!important;}
+.parchment.mode-card *{color:#fff!important;}
+.parchment.mode-card .badge{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.6)!important;}
+.parchment.mode-card .mode-foot{border-color:rgba(255,255,255,.35)!important;}
+.parchment.mode-card .mode-cta{background:#fff!important;color:#8F2438!important;padding:4px 14px;border-radius:999px;}
+.parchment.ship-wrap{background:#2B5B6C!important;background-image:none!important;border-color:#214856!important;color:#fff!important;}
+.parchment.ship-wrap>.card-top-row *,.parchment.ship-wrap>.ship-title,.parchment.ship-wrap>.ship-sub{color:#fff!important;}
+.parchment.ship-wrap .badge{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.6)!important;color:#fff!important;}
+.parchment.ship-wrap .ship-legend .leg{border-color:rgba(255,255,255,.7)!important;}
+.parchment.ship-wrap .ship-legend .leg b,.parchment.ship-wrap .ship-legend .leg span{color:#fff!important;}
+.parchment.ship-wrap .ship-legend .leg.on,.parchment.ship-wrap .ship-legend .leg:hover{background:rgba(255,255,255,.15)!important;}
 </style>
 </head>
 <body>
@@ -1060,7 +1087,7 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
   <div class="header-inner">
     <button class="brand-btn" onclick="showView('home')">
             <div>
-        <div class="brand-title">星槎 Launch Live <span>· R&amp;D China AI Product Persona</span></div>
+        <div class="brand-title">星槎 Launch Live <span>· R&amp;D China AI Product</span></div>
         <div class="brand-sub">一叶星槎，万里星河，四智汇流，同赴未来。</div>
       </div>
     </button>
@@ -1068,7 +1095,6 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
       <button type="button" class="nav-btn" id="nav-home" onclick="goHomeWithClouds()">⌂ 回到首页</button>
       <button class="nav-btn" id="nav-matrix" hidden style="display:none" onclick="showView('matrix')">📜 16型图谱</button>
       <button class="nav-btn" id="nav-handbook" hidden style="display:none" onclick="showView('handbook')">📖 8组手札</button>
-      <button class="nav-btn primary" onclick="openQRModal()">📱 投屏扫码</button>
     </div>
   </div>
 </header>
@@ -1078,7 +1104,7 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
   <!-- 1. 首页 -->
   <section id="view-home" class="stack fade-in">
     <div class="parchment hero">
-      <div class="pill-kicker">✦ R&amp;D CHINA AI PRODUCT PERSONA ✦</div>
+      <div class="pill-kicker">✦ R&amp;D CHINA AI PRODUCT ✦</div>
       <h1>星槎 · AI 产品人格图谱</h1>
       <p class="hero-quote">「没有最好的产品人格，只有最适合不同问题与场景的产品人格」</p>
       <div class="axes-grid">
@@ -1149,10 +1175,10 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
         <div class="ship-tip" aria-live="polite"><b>✦ 星槎待发</b><span>将鼠标移到船上物件，或轻点一次选中</span></div>
       </div>
       <div class="ship-legend">
-        <button type="button" class="leg" data-p="璇玑台（Study Matching）"><b>璇玑台</b><span>Study Matching · 浑天仪</span></button>
-        <button type="button" class="leg" data-p="天工坊（OpsMate Site Monitoring Workspace）"><b>天工坊</b><span>OpsMate Site Monitoring Workspace · 工坊水车</span></button>
-        <button type="button" class="leg" data-p="通明枢（Agentic PBPK）"><b>通明枢</b><span>Agentic PBPK · 灯笼楼塔</span></button>
-        <button type="button" class="leg" data-p="司南舱（Signal Triage（听诊器））"><b>司南舱</b><span>Signal Triage（听诊器）· 司南盘</span></button>
+        <button type="button" class="leg" data-p="璇玑台（Study Matching）"><b>璇玑台</b><span>Study Matching</span></button>
+        <button type="button" class="leg" data-p="天工坊（OpsMate Site Monitoring Workspace）"><b>天工坊</b><span>OpsMate Site Monitoring Workspace</span></button>
+        <button type="button" class="leg" data-p="通明枢（Agentic PBPK）"><b>通明枢</b><span>Agentic PBPK</span></button>
+        <button type="button" class="leg" data-p="司南舱（Signal Triage（听诊器））"><b>司南舱</b><span>Signal Triage（听诊器）</span></button>
       </div>
     </div>
 
@@ -1374,6 +1400,7 @@ button,input,select,textarea,label{font-size:max(16px,1em);}
 </main>
 
 <footer class="site-footer">
+  <div style="margin:0 0 14px;"><button class="nav-btn primary" onclick="openQRModal()">📱 投屏扫码</button></div>
   <div class="serif" style="letter-spacing:.12em;font-size:14px;">四智汇流，星槎启航 · A HEALTHIER TOMORROW ACROSS NEW HORIZONS</div>
   <div style="font-size:13px;margin-top:4px;">12 题观众自测反映的是你偏好的 AI 合作方式，不是心理测评或能力排名。</div>
 </footer>
@@ -2329,7 +2356,7 @@ const PRODUCT_IMAGES = {"璇玑台":"data:image/webp;base64,UklGRrCFAgBXRUJQVlA4
 function startProductQuiz(name) {
   startQuiz("product");
   document.getElementById("product-name-input").value = name;
-  document.getElementById("product-name-show").textContent = "✦ " + name;
+  (function(){var el=document.getElementById("product-name-show");var i=name.indexOf("（");el.textContent="";var b=document.createElement("span");b.className="pn-main";b.textContent="✦ "+(i>0?name.slice(0,i):name);el.appendChild(b);if(i>0){var sb=document.createElement("span");sb.className="pn-sub";sb.textContent=name.slice(i);el.appendChild(sb);}})();
   var key = name.slice(0,3), src = PRODUCT_IMAGES[key];
   var fig = document.getElementById("quiz-product-fig");
   if (src) {
@@ -2940,7 +2967,7 @@ document.addEventListener("DOMContentLoaded", function(){
     objs.forEach(function(o){o.classList.toggle('on',o.getAttribute('data-p')===p);});
     legs.forEach(function(l){l.classList.toggle('on',l.getAttribute('data-p')===p);});
     var o=root.querySelector('.obj[data-p="'+p+'"]');
-    if(o) tip.innerHTML='<b>✦ '+o.getAttribute('data-n')+'</b><span>'+o.getAttribute('data-e')+' · '+(canHover?'点击':'再点一次')+'进入问卷</span>';
+    if(o) tip.innerHTML='<b>✦ '+o.getAttribute('data-n')+'</b>';
   }
   function go(p){
     var n=p.slice(0,3), e=p.slice(4,-1);
